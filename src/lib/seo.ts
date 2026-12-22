@@ -69,9 +69,9 @@ export const pageSeo = {
     path: "/work",
   },
   services: {
-    title: "Services | Commercial, Corporate & Music Video Production",
+    title: "Video Production Services in Los Angeles | 23 Films",
     description:
-      "Commercial, corporate, music video, real estate, podcast, photography, and studio rental at 10710 Burbank Blvd, North Hollywood, CA 91601.",
+      "23 Films is a Los Angeles video production company specializing in commercials, music videos, brand campaigns, corporate videos and narrative films.",
     path: "/services",
   },
   about: {
