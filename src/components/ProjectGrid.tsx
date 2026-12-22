@@ -5,11 +5,18 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 interface ProjectGridProps {
   projects: Project[];
   showMetaBelow?: boolean;
+  className?: string;
 }
 
-export function ProjectGrid({ projects, showMetaBelow = true }: ProjectGridProps) {
+export function ProjectGrid({
+  projects,
+  showMetaBelow = true,
+  className,
+}: ProjectGridProps) {
   return (
-    <div className="grid grid-cols-1 gap-0.5 md:grid-cols-2">
+    <div
+      className={`grid grid-cols-1 md:grid-cols-2 ${className ?? "gap-0.5"}`}
+    >
       {projects.map((project, index) => (
         <ScrollReveal
           key={project.slug}

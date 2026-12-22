@@ -3,11 +3,11 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 
 export function TrustedClients() {
   return (
-    <section className="section-padding border-t border-border">
+    <section className="border-t border-border px-6 pb-20 pt-[61px] md:px-12 md:pb-[120px] md:pt-[93px]">
       <div className="max-content">
         <ScrollReveal>
-          <p className="text-caption mb-10">Trusted by</p>
-          <ul className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3 lg:grid-cols-5">
+          <p className="text-caption mb-10">Selected clients</p>
+          <ul className="grid grid-cols-2 gap-x-8 gap-y-6 md:grid-cols-3 xl:grid-cols-6">
             {trustedClients.map((client) => (
               <li
                 key={client}

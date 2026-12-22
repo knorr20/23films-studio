@@ -40,10 +40,10 @@ export const contactIntro = [
 ];
 
 export const trustedClients = [
-  "Porsche",
-  "Lamborghini",
-  "Aston Martin",
   "Engel & Völkers",
   "ARTBAT",
+  "Lucent",
+  "Level Black",
   "Mardi Holding",
+  "RR Auto-Group",
 ];
