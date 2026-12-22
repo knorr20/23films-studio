@@ -4,17 +4,30 @@ interface ProjectStillsProps {
   images: string[];
   title: string;
   fit?: "cover" | "contain";
+  layout?: "stack" | "grid";
 }
 
 export function ProjectStills({
   images,
   title,
   fit = "cover",
+  layout = "stack",
 }: ProjectStillsProps) {
   if (images.length === 0) return null;
 
+  const isGrid = layout === "grid";
+  const sizes = isGrid
+    ? "(max-width: 767px) 100vw, 50vw"
+    : "(max-width: 1440px) 100vw, 1440px";
+
   return (
-    <div className="mt-16 space-y-2 md:mt-20">
+    <div
+      className={
+        isGrid
+          ? "mt-16 grid grid-cols-1 gap-2 md:mt-20 md:grid-cols-2"
+          : "mt-16 space-y-2 md:mt-20"
+      }
+    >
       {images.map((src, index) =>
         fit === "contain" ? (
           <figure key={`${src}-${index}`} className="w-full bg-bg">
@@ -24,7 +37,7 @@ export function ProjectStills({
               width={1920}
               height={1080}
               className="h-auto w-full"
-              sizes="(max-width: 1440px) 100vw, 1440px"
+              sizes={sizes}
               priority={index === 0}
             />
           </figure>
@@ -38,7 +51,7 @@ export function ProjectStills({
               alt={`${title}, frame ${index + 1}`}
               fill
               className="object-cover"
-              sizes="(max-width: 1440px) 100vw, 1440px"
+              sizes={sizes}
               priority={index === 0}
             />
           </figure>

@@ -34,7 +34,7 @@ export async function generateMetadata({
   if (!project) return {};
 
   const title = projectPageTitle(project);
-  const description = projectSeoDescription(project);
+  const description = project.seoDescription ?? projectSeoDescription(project);
 
   return createPageMetadata({
     title,
@@ -62,7 +62,11 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
 
       <article className="section-padding pt-32 md:pt-40">
         <div className="max-content">
-          <VimeoPlayer vimeoId={project.vimeoId} title={project.title} />
+          <VimeoPlayer
+            vimeoId={project.vimeoId}
+            vimeoHash={project.vimeoHash}
+            title={project.title}
+          />
 
           <div className="mt-12 max-w-3xl">
             <p className="text-caption mb-4">
@@ -88,6 +92,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
               images={project.stills}
               title={project.title}
               fit={project.stillsFit}
+              layout={project.stillsLayout}
             />
           )}
 

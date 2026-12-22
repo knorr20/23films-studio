@@ -25,12 +25,15 @@ export interface Project {
   client?: string;
   cardMeta?: string;
   vimeoId: string;
+  vimeoHash?: string;
   thumbnail: string;
+  seoDescription?: string;
   previewVideo?: string;
   featured: boolean;
   description: string;
   stills?: string[];
   stillsFit?: "cover" | "contain";
+  stillsLayout?: "stack" | "grid";
   wide?: boolean;
 }
 
@@ -75,6 +78,28 @@ export const projects: Project[] = [
       "/work/lamborghini-aventador/still03.png",
     ],
     stillsFit: "contain",
+  },
+  {
+    slug: "lucent-ziaire-williams",
+    title: "Ziaire Williams",
+    category: "commercial",
+    client: "LUCENT",
+    vimeoId: "1257234452",
+    vimeoHash: "68d37b4eef",
+    thumbnail: "/work/lucent-ziaire-williams.webp",
+    featured: false,
+    description:
+      "A campaign film for LUCENT featuring Ziaire Williams. A visual exploration of sport, fashion and individuality. Produced by 23 Films in Los Angeles.",
+    seoDescription:
+      "A campaign film for LUCENT featuring Ziaire Williams. A visual exploration of sport, fashion and individuality. Produced by 23 Films in Los Angeles.",
+    stills: [
+      "/work/lucent-ziaire-williams/still01.webp",
+      "/work/lucent-ziaire-williams/still02.webp",
+      "/work/lucent-ziaire-williams/still03.webp",
+      "/work/lucent-ziaire-williams/still04.webp",
+    ],
+    stillsFit: "contain",
+    stillsLayout: "grid",
   },
   {
     slug: "estate-in-palma-de-mallorca-spain",

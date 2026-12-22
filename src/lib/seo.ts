@@ -171,10 +171,14 @@ export function buildVideoJsonLd(project: Project) {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: project.title,
-    description: projectSeoDescription(project),
+    description: project.seoDescription ?? projectSeoDescription(project),
     thumbnailUrl: absoluteUrl(project.thumbnail),
-    embedUrl: `https://player.vimeo.com/video/${project.vimeoId}`,
-    contentUrl: `https://vimeo.com/${project.vimeoId}`,
+    embedUrl: project.vimeoHash
+      ? `https://player.vimeo.com/video/${project.vimeoId}?h=${project.vimeoHash}`
+      : `https://player.vimeo.com/video/${project.vimeoId}`,
+    contentUrl: project.vimeoHash
+      ? `https://vimeo.com/${project.vimeoId}/${project.vimeoHash}`
+      : `https://vimeo.com/${project.vimeoId}`,
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,
