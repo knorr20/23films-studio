@@ -25,9 +25,9 @@ export const services: Service[] = [
     title: "Fashion & Sports Campaigns",
     description:
       "Campaign films, photography and social content for fashion, lifestyle and performance brands.",
-    projectSlug: "lucent-out-to-sea",
+    projectSlug: "lucent-ziaire-williams",
     imageAlt:
-      "A woman and a man playing chess on a yacht deck, with rowers on the water behind them",
+      "Ziaire Williams in silhouette beside a basketball in the LUCENT campaign",
   },
   {
     title: "Music Video Production",

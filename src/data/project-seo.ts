@@ -57,7 +57,7 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
     path: "/work/morten-artbat-hollow",
     title: "Hollow | MORTEN & ARTBAT feat. Bonn | 23 Films",
     description:
-      "A shopping cart in a record store sets the scene for Hollow, the official MORTEN & ARTBAT video featuring Bonn, with cinematography by Denys Kurta.",
+      "Watch Hollow, the official music video for MORTEN & ARTBAT featuring Bonn, produced by 23 Films with cinematography by Denys Kurta.",
   },
   {
     path: "/work/artbat-braev-humans",

@@ -58,9 +58,9 @@ export function createPageMetadata({
 
 export const pageSeo = {
   home: {
-    title: "23 Films | Video Production Studio in North Hollywood, Los Angeles",
+    title: "Los Angeles Video Production Company | 23 Films",
     description:
-      "23 Films is a full-service video production studio in North Hollywood, LA. Commercial, automotive, music video, real estate, and branded content for Porsche, Lamborghini, ARTBAT, and more.",
+      "23 Films is an independent Los Angeles production company creating commercials, music videos and narrative films, with a studio in North Hollywood.",
     path: "/",
   },
   work: {
@@ -125,6 +125,19 @@ export function buildSiteJsonLd() {
         "@id": ORG_ID,
         name: siteConfig.name,
         legalName: siteConfig.legalName,
+        foundingDate: "2023",
+        founder: [
+          {
+            "@type": "Person",
+            name: "Denys Kurta",
+            jobTitle: "Co-Founder, Director & Cinematographer",
+          },
+          {
+            "@type": "Person",
+            name: "Denys Lysykh",
+            jobTitle: "Co-Founder, Producer",
+          },
+        ],
         url: siteConfig.url,
         email: siteConfig.email,
         telephone: siteConfig.phoneLinks[0],
