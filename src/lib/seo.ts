@@ -4,6 +4,7 @@ import {
   type Project,
 } from "@/data/projects";
 import { siteConfig } from "@/data/site";
+import { getVimeoPublication } from "@/data/vimeo-metadata";
 
 export function absoluteUrl(path = ""): string {
   const base = siteConfig.url.replace(/\/$/, "");
@@ -167,18 +168,27 @@ export function buildSiteJsonLd() {
 }
 
 export function buildVideoJsonLd(project: Project) {
+  const publication = getVimeoPublication(project.slug);
+  const hasConfirmedPublication =
+    publication?.vimeoId === project.vimeoId &&
+    Boolean(publication.uploadDate) &&
+    Boolean(publication.duration);
+
   return {
     "@context": "https://schema.org",
     "@type": "VideoObject",
     name: project.title,
     description: project.seoDescription ?? projectSeoDescription(project),
     thumbnailUrl: absoluteUrl(project.thumbnail),
+    ...(hasConfirmedPublication
+      ? {
+          uploadDate: publication.uploadDate,
+          duration: publication.duration,
+        }
+      : {}),
     embedUrl: project.vimeoHash
       ? `https://player.vimeo.com/video/${project.vimeoId}?h=${project.vimeoHash}`
       : `https://player.vimeo.com/video/${project.vimeoId}`,
-    contentUrl: project.vimeoHash
-      ? `https://vimeo.com/${project.vimeoId}/${project.vimeoHash}`
-      : `https://vimeo.com/${project.vimeoId}`,
     publisher: {
       "@type": "Organization",
       name: siteConfig.name,

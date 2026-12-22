@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { VimeoPlayer } from "@/components/VimeoPlayer";
 import { ProjectStills } from "@/components/ProjectStills";
 import { PROJECT_CATEGORY_LABELS } from "@/data/projects";
+import { getProjectSeoByPath } from "@/data/project-seo";
 import { siteConfig } from "@/data/site";
 import {
   getAdjacentProjects,
@@ -33,13 +34,16 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return {};
 
-  const title = projectPageTitle(project);
-  const description = project.seoDescription ?? projectSeoDescription(project);
+  const path = `/work/${project.slug}`;
+  const seo = getProjectSeoByPath(path);
+  const title = seo?.title ?? projectPageTitle(project);
+  const description =
+    seo?.description ?? project.seoDescription ?? projectSeoDescription(project);
 
   return createPageMetadata({
     title,
     description,
-    path: `/work/${project.slug}`,
+    path,
     ogImage: project.thumbnail,
   });
 }
