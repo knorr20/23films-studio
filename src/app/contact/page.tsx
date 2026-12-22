@@ -12,7 +12,7 @@ const mapsUrl =
 
 export default function ContactPage() {
   return (
-    <section className="section-padding pt-32 md:pt-40">
+    <section className="section-padding pt-[calc(8rem+env(safe-area-inset-top,0px))] md:pt-[calc(10rem+env(safe-area-inset-top,0px))]">
       <div className="max-content max-w-3xl">
         <ScrollReveal>
           <p className="text-caption mb-4">Contact</p>
@@ -34,7 +34,7 @@ export default function ContactPage() {
           <div className="mt-12 space-y-8">
             <div>
               <p className="text-caption mb-3">Email</p>
-              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-3">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="text-2xl tracking-tight text-text transition-opacity duration-300 hover:opacity-70 md:text-4xl"

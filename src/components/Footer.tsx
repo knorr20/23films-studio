@@ -18,9 +18,9 @@ const footerSocial = [
 export function Footer() {
   return (
     <footer className="border-t border-border bg-bg">
-      <div className="max-content section-padding !pb-12 !pt-16 md:!py-20">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-4">
+      <div className="max-content section-padding !pb-[max(3rem,env(safe-area-inset-bottom))] !pt-16 md:!py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div className="min-w-0 lg:col-span-4">
             <Link href="/" className="inline-block" aria-label={`${siteConfig.name} home`}>
               <Image
                 src="/logo.png"
@@ -42,8 +42,8 @@ export function Footer() {
             </address>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-3">
-            <div>
+          <div className="grid min-w-0 grid-cols-1 gap-10 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3 lg:gap-8">
+            <div className="min-w-0">
               <p className="text-caption mb-5">Explore</p>
               <ul className="space-y-3">
                 {footerNav.map((link) => (
@@ -59,13 +59,13 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-caption mb-5">Contact</p>
               <ul className="space-y-3 text-sm text-text-muted">
                 <li>
                   <a
                     href={`mailto:${siteConfig.email}`}
-                    className="transition-colors hover:text-text"
+                    className="inline-block max-w-full whitespace-nowrap transition-colors hover:text-text"
                   >
                     {siteConfig.email}
                   </a>
@@ -74,7 +74,7 @@ export function Footer() {
                   <li key={phone}>
                     <a
                       href={`tel:${siteConfig.phoneLinks[i]}`}
-                      className="transition-colors hover:text-text"
+                      className="inline-block whitespace-nowrap transition-colors hover:text-text"
                     >
                       {phone}
                     </a>
@@ -91,7 +91,7 @@ export function Footer() {
               </ul>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-caption mb-5">Studio</p>
               <ul className="space-y-3 text-sm text-text-muted">
                 <li>
@@ -120,7 +120,7 @@ export function Footer() {
 
         <div className="mt-16 border-t border-border pt-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <p className="text-[13px] text-text-subtle">
+            <p className="text-[13px] text-text-muted">
               © {new Date().getFullYear()} {siteConfig.legalName}
             </p>
             <div className="flex flex-wrap gap-x-6 gap-y-2">

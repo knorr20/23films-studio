@@ -60,7 +60,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <article className="section-padding pt-32 md:pt-40">
+      <article className="section-padding pt-[calc(8rem+env(safe-area-inset-top,0px))] md:pt-[calc(10rem+env(safe-area-inset-top,0px))]">
         <div className="max-content">
           <VimeoPlayer
             vimeoId={project.vimeoId}
@@ -103,7 +103,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             {prev ? (
               <Link
                 href={`/work/${prev.slug}`}
-                className="text-nav text-text-muted transition-colors hover:text-text"
+                className="inline-flex min-h-11 items-center text-nav text-text-muted transition-colors hover:text-text lg:min-h-0"
               >
                 ← {prev.title}
               </Link>
@@ -113,7 +113,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             {next ? (
               <Link
                 href={`/work/${next.slug}`}
-                className="text-nav text-text-muted transition-colors hover:text-text sm:text-right"
+                className="inline-flex min-h-11 items-center text-nav text-text-muted transition-colors hover:text-text sm:justify-end sm:text-right lg:min-h-0"
               >
                 {next.title} →
               </Link>

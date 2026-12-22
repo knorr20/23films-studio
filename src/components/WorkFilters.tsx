@@ -30,7 +30,7 @@ export function WorkFilters({ active }: WorkFiltersProps) {
   };
 
   return (
-    <div className="flex flex-wrap gap-x-8 gap-y-3 border-b border-border pb-6">
+    <div className="flex flex-wrap gap-x-8 gap-y-1 border-b border-border pb-6">
       {filters.map((filter) => {
         const isActive = active === filter.value;
         return (
@@ -38,7 +38,7 @@ export function WorkFilters({ active }: WorkFiltersProps) {
             key={filter.value}
             type="button"
             onClick={() => setFilter(filter.value)}
-            className={`text-nav pb-3 transition-colors ${
+            className={`inline-flex min-h-11 min-w-11 items-end justify-center pb-3 text-nav transition-colors lg:min-h-0 lg:min-w-0 ${
               isActive
                 ? "border-b border-text text-text"
                 : "border-b border-transparent text-text-muted hover:text-text"

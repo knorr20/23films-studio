@@ -46,7 +46,7 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
 
   return (
     <>
-      <section className="section-padding pt-32 md:pt-40">
+      <section className="section-padding pt-[calc(8rem+env(safe-area-inset-top,0px))] md:pt-[calc(10rem+env(safe-area-inset-top,0px))]">
         <div className="max-content">
           <ScrollReveal>
             <p className="text-caption mb-4">Portfolio</p>

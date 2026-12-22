@@ -11,7 +11,7 @@ export function TrustedClients() {
             {trustedClients.map((client) => (
               <li
                 key={client}
-                className="font-display text-sm text-display text-text-subtle transition-colors duration-300 hover:text-text md:text-base"
+                className="font-display text-sm text-display text-text-muted transition-colors duration-300 hover:text-text md:text-base"
               >
                 {client}
               </li>
