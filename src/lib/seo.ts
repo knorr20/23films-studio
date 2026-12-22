@@ -75,9 +75,9 @@ export const pageSeo = {
     path: "/services",
   },
   about: {
-    title: "About | 23 Films Video Production Studio",
+    title: "About 23 Films | Los Angeles Production Company",
     description:
-      "23 Films is a North Hollywood video production studio. End-to-end commercial, music video, and branded content, from concept and production to final edit, sound, and color.",
+      "Meet the founders of 23 Films, an independent Los Angeles production company creating commercials, music videos and narrative films since 2023.",
     path: "/about",
   },
   contact: {
