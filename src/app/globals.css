@@ -55,6 +55,10 @@
       transform: translateY(0);
     }
   }
+
+  .hero-fade {
+    animation: fadeIn 500ms ease-out;
+  }
 }
 
 @layer utilities {
@@ -132,5 +136,9 @@
   .scroll-hint {
     animation: none !important;
     opacity: 0.5 !important;
+  }
+
+  .hero-fade {
+    animation: none !important;
   }
 }
