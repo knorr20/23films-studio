@@ -81,9 +81,9 @@ export const pageSeo = {
     path: "/about",
   },
   contact: {
-    title: "Contact | Start a Project",
+    title: "Contact 23 Films | Los Angeles Video Production",
     description:
-      "Contact 23 Films in North Hollywood for commercial video, brand films, and music video production. Email, phone, or WhatsApp. Los Angeles and beyond.",
+      "Get in touch with 23 Films, an independent production company in Los Angeles. Let's discuss your next commercial, music video, brand campaign or film.",
     path: "/contact",
   },
 } as const;

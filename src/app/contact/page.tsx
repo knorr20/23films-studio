@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { contactIntro, siteConfig } from "@/data/site";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import { ScrollReveal, LineReveal } from "@/components/ScrollReveal";
+import { siteConfig } from "@/data/site";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata(pageSeo.contact);
+
+const mapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=10710+Burbank+Blvd%2C+North+Hollywood%2C+CA+91601";
 
 export default function ContactPage() {
   return (
@@ -19,26 +23,26 @@ export default function ContactPage() {
 
         <LineReveal className="my-12" />
 
-        <div className="space-y-6">
-          {contactIntro.map((paragraph) => (
-            <ScrollReveal key={paragraph.slice(0, 32)}>
-              <p className="text-base leading-relaxed text-text-muted">
-                {paragraph}
-              </p>
-            </ScrollReveal>
-          ))}
-        </div>
+        <ScrollReveal>
+          <p className="max-w-2xl text-base leading-relaxed text-text-muted">
+            Tell us what you&apos;re planning. Whether you have a detailed brief
+            or just an idea, we&apos;d love to hear from you.
+          </p>
+        </ScrollReveal>
 
         <ScrollReveal>
           <div className="mt-12 space-y-8">
             <div>
-              <p className="text-caption mb-2">Email</p>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="text-lg text-text transition-opacity hover:opacity-70"
-              >
-                {siteConfig.email}
-              </a>
+              <p className="text-caption mb-3">Email</p>
+              <div className="flex flex-wrap items-baseline gap-x-5 gap-y-3">
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="text-2xl tracking-tight text-text transition-opacity duration-300 hover:opacity-70 md:text-4xl"
+                >
+                  {siteConfig.email}
+                </a>
+                <CopyEmailButton email={siteConfig.email} />
+              </div>
             </div>
 
             <div>
@@ -85,10 +89,17 @@ export default function ContactPage() {
             </div>
 
             <address className="text-sm not-italic leading-relaxed text-text-muted">
-              {siteConfig.address.street}
-              <br />
-              {siteConfig.address.city}, {siteConfig.address.region}{" "}
-              {siteConfig.address.postalCode}
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block transition-colors duration-300 hover:text-text"
+              >
+                {siteConfig.address.street}
+                <br />
+                {siteConfig.address.city}, {siteConfig.address.region}{" "}
+                {siteConfig.address.postalCode}
+              </a>
             </address>
           </div>
         </ScrollReveal>
