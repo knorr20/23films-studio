@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import Link from "next/link";
+import { ChevronDown, Play } from "lucide-react";
 
 export function Hero() {
   return (
@@ -15,8 +16,22 @@ export function Hero() {
           </span>
         </h1>
         <p className="mt-7 text-[0.75rem] uppercase leading-relaxed tracking-[0.18em] text-text-muted md:mt-9 md:text-[0.8125rem] md:tracking-[0.22em]">
-          Based in Los Angeles, NOHO
+          Based in Los Angeles, CA
         </p>
+        <Link
+          href="/work/showreel-2027"
+          className="mt-10 inline-flex items-center gap-3 text-[0.75rem] uppercase tracking-[0.18em] text-text transition-opacity duration-300 hover:opacity-70 md:mt-12 md:text-[0.8125rem] md:tracking-[0.22em]"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-text/45">
+            <Play
+              aria-hidden
+              className="ml-0.5"
+              size={12}
+              strokeWidth={1.25}
+            />
+          </span>
+          Watch Showreel — 01:21
+        </Link>
       </div>
 
       <div
