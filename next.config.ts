@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import { projects } from "./src/data/projects";
 
 const legacySlugRedirects: Record<string, string> = {
-  "23-production-showreel-2023": "/work",
+  "23-production-showreel-2023": "/work/showreel-2027",
   "smoke-vibe": "/work",
   "ruffian-who-am-i": "/work/who-i-am",
   elevator: "/work",

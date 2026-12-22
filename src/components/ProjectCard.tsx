@@ -44,7 +44,11 @@ export function ProjectCard({ project, showMetaBelow = true }: ProjectCardProps)
             alt={project.title}
             fill
             className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
-            sizes="(max-width: 768px) 100vw, 50vw"
+            sizes={
+              project.wide
+                ? "(max-width: 1440px) 100vw, 1440px"
+                : "(max-width: 768px) 100vw, 50vw"
+            }
           />
 
           {project.previewVideo && (

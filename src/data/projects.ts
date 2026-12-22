@@ -1,6 +1,11 @@
-export type ProjectCategory = "commercial" | "music-video" | "narrative";
+export type ProjectCategory =
+  | "showreel"
+  | "commercial"
+  | "music-video"
+  | "narrative";
 
 export const PROJECT_CATEGORY_LABELS: Record<ProjectCategory, string> = {
+  showreel: "Showreel",
   commercial: "Commercial",
   "music-video": "Music Video",
   narrative: "Narrative",
@@ -26,14 +31,37 @@ export interface Project {
   description: string;
   stills?: string[];
   stillsFit?: "cover" | "contain";
+  wide?: boolean;
 }
 
-export const SHOWREEL_VIMEO_ID = "982264133";
+export const SHOWREEL_VIMEO_ID = "1257210972";
 
 /** Local fullscreen hero background. replace file at public/hero/hero.mp4 */
 export const HERO_VIDEO_SRC = "/hero/hero.mp4";
 
 export const projects: Project[] = [
+  {
+    slug: "showreel-2027",
+    title: "Showreel 2027",
+    category: "showreel",
+    client: "23 Films",
+    cardMeta: "Showreel",
+    vimeoId: "1257210972",
+    thumbnail: "/work/showreel-2027/card-thumb.jpg",
+    featured: true,
+    wide: true,
+    description:
+      "SHOWREEL 2027. COMMERCIAL, AUTOMOTIVE, REAL ESTATE, MUSIC VIDEO, AND NARRATIVE WORK, CUT TOGETHER FROM THE 23 FILMS ARCHIVE. FULL PRODUCTION, FROM CONCEPT TO POST.",
+    stills: [
+      "/work/showreel-2027/still01.jpg",
+      "/work/showreel-2027/still02.jpg",
+      "/work/showreel-2027/still03.jpg",
+      "/work/showreel-2027/still04.jpg",
+      "/work/showreel-2027/still05.jpg",
+      "/work/showreel-2027/still06.jpg",
+    ],
+    stillsFit: "contain",
+  },
   {
     slug: "lamborghini-aventador",
     title: "Lamborghini Aventador",
