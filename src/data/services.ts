@@ -3,6 +3,8 @@ export interface Service {
   description: string;
   projectSlug: string;
   imageAlt: string;
+  detailHref?: string;
+  detailLabel?: string;
 }
 
 export interface AdditionalService {
@@ -20,6 +22,8 @@ export const services: Service[] = [
     projectSlug: "lamborghini-aventador",
     imageAlt:
       "White Lamborghini Aventador parked on a coastal road beneath a dark, cloudy sky",
+    detailHref: "/services/commercial-video-production",
+    detailLabel: "Commercial production →",
   },
   {
     title: "Fashion & Sports Campaigns",

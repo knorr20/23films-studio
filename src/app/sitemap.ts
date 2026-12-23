@@ -19,9 +19,14 @@ function pageEntry(
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/work", "/services", "/about", "/contact"].map(
-    (path) => pageEntry(path, "monthly", path === "" ? 1 : 0.8),
-  );
+  const staticPages = [
+    "",
+    "/work",
+    "/services",
+    "/services/commercial-video-production",
+    "/about",
+    "/contact",
+  ].map((path) => pageEntry(path, "monthly", path === "" ? 1 : 0.8));
 
   const projectPages = getAllProjectSlugs().map((slug) =>
     pageEntry(`/work/${slug}`, "yearly", 0.6),

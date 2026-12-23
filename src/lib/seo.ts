@@ -75,6 +75,12 @@ export const pageSeo = {
       "23 Films is a Los Angeles video production company specializing in commercials, music videos, brand campaigns, corporate videos and narrative films.",
     path: "/services",
   },
+  commercial: {
+    title: "Commercial Video Production in Los Angeles | 23 Films",
+    description:
+      "23 Films produces commercials and brand films in Los Angeles. Watch work for LUCENT and RR Auto-Group and send us a brief for your next campaign.",
+    path: "/services/commercial-video-production",
+  },
   about: {
     title: "About 23 Films | Los Angeles Production Company",
     description:
@@ -208,6 +214,49 @@ export function buildVideoJsonLd(project: Project) {
       legalName: siteConfig.legalName,
       url: siteConfig.url,
     },
+  };
+}
+
+export function buildCommercialServiceJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Commercial Video Production in Los Angeles",
+    description: pageSeo.commercial.description,
+    url: absoluteUrl(pageSeo.commercial.path),
+    serviceType: "Commercial Video Production",
+    provider: { "@id": ORG_ID },
+    areaServed: {
+      "@type": "City",
+      name: "Los Angeles",
+    },
+  };
+}
+
+export function buildCommercialBreadcrumbJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: siteConfig.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Services",
+        item: absoluteUrl("/services"),
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "Commercial Video Production in Los Angeles",
+        item: absoluteUrl(pageSeo.commercial.path),
+      },
+    ],
   };
 }
 

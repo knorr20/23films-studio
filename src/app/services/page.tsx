@@ -87,13 +87,21 @@ export default function ServicesPage() {
                     <p className="mt-[10px] max-w-md text-base leading-relaxed text-text-muted">
                       {service.description}
                     </p>
-                    <div className="mt-auto flex pt-4">
+                    <div className="mt-auto flex flex-col items-start gap-3 pt-4">
                       <Link
                         href={`/work/${project.slug}`}
                         className="inline-flex text-nav link-arrow text-text"
                       >
                         View project →
                       </Link>
+                      {service.detailHref && service.detailLabel ? (
+                        <Link
+                          href={service.detailHref}
+                          className="inline-flex text-nav link-arrow text-text"
+                        >
+                          {service.detailLabel}
+                        </Link>
+                      ) : null}
                     </div>
                   </article>
                 </ScrollReveal>
