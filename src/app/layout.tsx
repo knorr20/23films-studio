@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Inter } from "next/font/google";
-import { Header } from "@/components/Header";
+import { SiteFrame } from "@/components/SiteFrame";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/data/site";
 import { buildSiteJsonLd, createPageMetadata, pageSeo } from "@/lib/seo";
@@ -48,9 +48,7 @@ export default function RootLayout({
             __html: JSON.stringify(buildSiteJsonLd()),
           }}
         />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <SiteFrame footer={<Footer />}>{children}</SiteFrame>
       </body>
     </html>
   );

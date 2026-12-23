@@ -1,49 +1,152 @@
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Play } from "lucide-react";
+import { X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ProjectButton } from "@/app/HomeControls";
+import { VimeoPlayer } from "./VimeoPlayer";
+import s from "@/app/home.module.css";
 
-export function Hero() {
+function Signature() {
+  const film = useRef<HTMLVideoElement>(null);
+  const [phase, setPhase] = useState<"starting" | "playing" | "still">("starting");
+
+  function play(video: HTMLVideoElement) {
+    if (!video.paused) return;
+    if (!video.hasAttribute("src")) video.src = "/home/mark.mp4";
+    video.muted = true;
+    video.currentTime = 0;
+    video.play().catch(() => setPhase("still"));
+  }
+
+  useEffect(() => {
+    const video = film.current!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    const stop = () => {
+      video.pause();
+      setPhase("still");
+    };
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    if (reduce.matches || document.hidden || location.hash || connection?.saveData) {
+      stop();
+    } else {
+      play(video);
+    }
+    const timeout = setTimeout(() => {
+      if (video.readyState < 2) stop();
+    }, 1500);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) stop();
+    });
+    observer.observe(video.parentElement!);
+    reduce.addEventListener("change", stop);
+    document.addEventListener("visibilitychange", stop);
+    return () => {
+      clearTimeout(timeout);
+      observer.disconnect();
+      reduce.removeEventListener("change", stop);
+      document.removeEventListener("visibilitychange", stop);
+    };
+  }, []);
+
   return (
-    <section className="relative flex h-[100dvh] min-h-[600px] w-full items-center justify-center overflow-hidden bg-bg px-5 pt-[calc(5rem+env(safe-area-inset-top,0px))] sm:px-6 md:px-12">
-      <div className="hero-fade mx-auto flex w-full max-w-6xl flex-col items-center text-center">
-        <h1 className="flex flex-col items-center">
-          <span className="mb-5 font-display text-[0.75rem] font-medium uppercase tracking-[0.28em] text-text md:mb-7 md:text-[0.8125rem] md:tracking-[0.34em]">
-            23 Films
-          </span>
-          <span className="font-display font-medium uppercase text-text tracking-[0.06em] text-[clamp(2.4rem,11.2vw,2.875rem)] leading-[1.04] md:text-[clamp(4.25rem,8.2vw,8rem)] md:leading-[0.96] md:tracking-[0.08em]">
-            <span className="block whitespace-nowrap">Independent</span>
-            <span className="block whitespace-nowrap">Production</span>
-            <span className="block whitespace-nowrap">Company</span>
-          </span>
-        </h1>
-        <p className="mt-7 text-[0.75rem] uppercase leading-relaxed tracking-[0.18em] text-text-muted md:mt-9 md:text-[0.8125rem] md:tracking-[0.22em]">
-          Based in Los Angeles, CA
-        </p>
-        <Link
-          href="/work/showreel-2027"
-          className="mt-10 inline-flex min-h-11 items-center gap-3 text-[0.75rem] uppercase tracking-[0.18em] text-text transition-opacity duration-300 hover:opacity-70 md:mt-12 md:text-[0.8125rem] md:tracking-[0.22em] lg:min-h-0"
-        >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-text/45">
-            <Play
-              aria-hidden
-              className="ml-0.5"
-              size={12}
-              strokeWidth={1.25}
-            />
-          </span>
-          Watch Showreel — 01:21
-        </Link>
-      </div>
-
-      <div
-        className="absolute bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-10 -translate-x-1/2 md:bottom-8"
-        aria-hidden
-      >
-        <ChevronDown
-          className="scroll-hint text-text/50"
-          size={22}
-          strokeWidth={1.25}
+    <button
+      id="signature"
+      className={s.signature}
+      type="button"
+      data-phase={phase}
+      onClick={() => play(film.current!)}
+      aria-label="Replay 23 Films logo animation"
+    >
+      <span className={s.aperture}>
+        <Image src="/home/mark.webp" width={1688} height={1080} alt="" unoptimized priority />
+        <video
+          ref={film}
+          width={800}
+          height={512}
+          muted
+          playsInline
+          preload="none"
+          disablePictureInPicture
+          aria-hidden="true"
+          onPlaying={() => setPhase("playing")}
+          onEnded={() => setPhase("still")}
+          onError={() => setPhase("still")}
         />
+      </span>
+    </button>
+  );
+}
+
+export function Hero({
+  vimeoId,
+  duration,
+  slug,
+}: {
+  vimeoId: string;
+  duration: string;
+  slug: string;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <section className={s.home} id="home" aria-labelledby="mainTitle">
+      <div className={s.identity}>
+        <Signature />
+        <h1 id="mainTitle">
+          <span className="sr-only">23 Films — </span>Los Angeles Production Company
+        </h1>
+        <button
+          className={s.playReel}
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            dialog.current?.showModal();
+            setPlaying(true);
+          }}
+        >
+          <span className={s.disc}>
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 3.8a.85.85 0 0 1 1.28-.74l13.62 8.2a.86.86 0 0 1 0 1.48l-13.62 8.2A.85.85 0 0 1 6 20.2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          Watch Showreel <span className={s.time}>{duration}</span>
+        </button>
       </div>
+      <dialog
+        ref={dialog}
+        className={s.modal}
+        aria-label="23 Films showreel"
+        onClose={() => setPlaying(false)}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) e.currentTarget.close();
+        }}
+      >
+        <div className={s.cinema}>
+          <div className={s.dialogTop}>
+            <p>23 Films &nbsp; / &nbsp; Showreel</p>
+            <button
+              className={s.close}
+              type="button"
+              aria-label="Close showreel"
+              onClick={() => dialog.current?.close()}
+            >
+              <X size={26} strokeWidth={1.4} />
+            </button>
+          </div>
+          {playing && <VimeoPlayer vimeoId={vimeoId} autoPlay title="23 Films Showreel" />}
+          <div className={s.dialogBottom}>
+            <Link href={`/work/${slug}`}>View showreel page</Link>
+            <ProjectButton beforeOpen={() => dialog.current?.close()} />
+          </div>
+        </div>
+      </dialog>
     </section>
   );
 }

@@ -6,7 +6,7 @@
  * changes. A URL is omitted when no reliable content date is known.
  */
 export const pageLastModified: Record<string, string> = {
-  "/": "2026-12-21T19:59:42-08:00",
+  "/": "2026-12-22T20:58:43-08:00",
   "/work": "2026-12-21T21:59:01-08:00",
   "/services": "2026-12-22T19:58:20-08:00",
   "/services/film-episodic-production": "2026-12-22T19:58:20-08:00",
