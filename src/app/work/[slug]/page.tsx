@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import ProjectReturn from "@/components/ProjectReturn";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -64,8 +66,13 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
 
-      <article className="section-padding pt-[calc(8rem+env(safe-area-inset-top,0px))] md:pt-[calc(10rem+env(safe-area-inset-top,0px))]">
+      <article className="section-padding pt-[calc(var(--header-offset)+12px)] md:pt-[calc(var(--header-offset)+22px)]">
         <div className="max-content">
+          <div className="mb-3 min-h-11">
+            <Suspense fallback={<Link className="text-nav inline-flex min-h-11 items-center" href="/work">All work</Link>}>
+              <ProjectReturn slug={project.slug} />
+            </Suspense>
+          </div>
           <VimeoPlayer
             vimeoId={project.vimeoId}
             vimeoHash={project.vimeoHash}
@@ -80,7 +87,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
                     .join(", ")
                 : project.subtitle}
             </p>
-            <h1 className="font-display text-4xl text-display text-text md:text-6xl">
+            <h1 className="text-display text-[clamp(1.65rem,5vw,3.75rem)] leading-tight tracking-[0.035em]">
               {project.title}
             </h1>
             {project.subtitle && project.client && (

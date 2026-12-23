@@ -6,10 +6,14 @@ import { VideoPreview } from "./VideoPreview";
 
 export function ServiceFilm({
   film,
+  from,
+  catalog = false,
   priority = false,
   stackedCaption = false,
   sizes,
 }: {
+  from: string;
+  catalog?: boolean;
   film: { slug: string; title: string; credit: string; alt: string };
   priority?: boolean;
   stackedCaption?: boolean;
@@ -26,9 +30,9 @@ export function ServiceFilm({
     : undefined;
 
   return (
-    <figure className={stackedCaption ? "@container" : undefined}>
+    <figure id={catalog ? undefined : `film-${film.slug}`} className={stackedCaption ? "@container" : undefined}>
       <VideoPreview
-        title={`${film.title} — ${film.credit}`}
+        title={[film.title, film.credit].filter(Boolean).join(" — ")}
         vimeoId={project.vimeoId}
         vimeoHash={project.vimeoHash}
         duration={time}
@@ -46,7 +50,14 @@ export function ServiceFilm({
           className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03]"
         />
       </VideoPreview>
-      <figcaption className="mt-3 grid grid-cols-[1fr_auto] items-center gap-x-3">
+      {catalog ? (
+        <figcaption>
+          <span>{film.title}</span>
+          <Link href={`/work/${project.slug}?from=${from}`} aria-label={`View project — ${film.title}`}>
+            View project <span aria-hidden="true">↗</span>
+          </Link>
+        </figcaption>
+      ) : <figcaption className="mt-3 grid grid-cols-[1fr_auto] items-center gap-x-3">
         <p
           className={stackedCaption
             ? "text-display col-span-2 text-[clamp(1rem,5.85cqw,1.5rem)]"
@@ -58,13 +69,13 @@ export function ServiceFilm({
           {film.credit}
         </p>
         <Link
-          href={`/work/${project.slug}`}
+          href={`/work/${project.slug}?from=${from}`}
           className={`text-nav link-arrow col-start-2 ${stackedCaption ? "row-start-2" : "row-start-1"} -my-1 min-h-11`}
           aria-label={`View project — ${film.title}`}
         >
           View project <span aria-hidden="true">↗</span>
         </Link>
-      </figcaption>
+      </figcaption>}
     </figure>
   );
 }

@@ -107,7 +107,7 @@ export default function AboutPage() {
               </ScrollReveal>
             ) : null}
 
-            <div className="grid grid-cols-2 gap-8 md:gap-16">
+            <div className="grid grid-cols-1 min-[370px]:grid-cols-2 gap-6 md:gap-16">
               {founders.map((founder, index) => (
                 <ScrollReveal key={founder.name} delay={index * 100}>
                   <div>

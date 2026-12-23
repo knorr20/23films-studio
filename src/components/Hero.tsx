@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ProjectButton } from "@/app/HomeControls";
 import { VimeoPlayer } from "./VimeoPlayer";
 import s from "@/app/home.module.css";
 
@@ -119,13 +118,18 @@ export function Hero({
             </span>
             Watch Showreel <span className={s.time}>{duration}</span>
           </button>
-          <a className={s.workCue} href="#work" aria-label="Scroll to selected work">
+          <button type="button" className={s.workCue} aria-label="Scroll to selected work"
+            onClick={() => {
+              const work = document.getElementById("work");
+              work?.focus({ preventScroll: true });
+              work?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+            }}>
             <ChevronDown className={s.chevron} aria-hidden size={26} strokeWidth={1.3} />
             <span className={s.workLabel}>
               <span>Selected </span>Work
               <ArrowDown aria-hidden size={20} strokeWidth={1.45} />
             </span>
-          </a>
+          </button>
         </div>
       </div>
       <dialog
@@ -151,8 +155,8 @@ export function Hero({
           </div>
           {playing && <VimeoPlayer vimeoId={vimeoId} autoPlay title="23 Films Showreel" />}
           <div className={s.dialogBottom}>
-            <Link href={`/work/${slug}`}>View showreel page</Link>
-            <ProjectButton beforeOpen={() => dialog.current?.close()} />
+            <Link href={`/work/${slug}?from=showreel`}>View showreel page</Link>
+            <Link className={s.under} href="/contact" onClick={() => dialog.current?.close()}>Start a project</Link>
           </div>
         </div>
       </dialog>

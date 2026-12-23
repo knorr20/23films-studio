@@ -6,7 +6,7 @@
   --gutter: 6.25vw;
   --track: min(6.15vw, 90px);
   --col: 46%;
-  --bar: calc(5rem + 1px); /* Shared fixed header and bottom border */
+  --bar: var(--header-height); /* Shared fixed header and bottom border */
   color: var(--ink);
   width: min(100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)), 1360px);
   margin-inline: auto;
@@ -210,15 +210,6 @@
 .actions a span {
   font-size: 1.39em;
 }
-.frame {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2.14;
-  position: relative;
-  overflow: hidden;
-  background: #131313;
-}
 .service figcaption {
   padding-top: 4px;
   color: var(--quiet);
@@ -329,15 +320,10 @@
   }
 }
 @media (max-width: 1023px) {
-  .page {
-    --bar: 68px;
-  }
+
   .intro p,
   .blurb p {
     line-height: 1.5;
-  }
-  .frame {
-    aspect-ratio: 1.78;
   }
   .service figcaption {
     font-size: 0.75rem;
@@ -415,9 +401,6 @@
   .actions a.deep {
     margin-bottom: 3px;
   }
-  .frame {
-    aspect-ratio: 1.97;
-  }
   .service figcaption {
     padding-top: 2px;
     gap: 10px;
@@ -463,7 +446,7 @@
   }
 }
 
-.frame img {
+.service figure button img {
   object-fit: cover;
   object-position: center 56%;
 }
@@ -486,3 +469,8 @@
     transition: none !important;
   }
 }
+
+.listing { scroll-margin-top: var(--header-offset); }
+.service figcaption a { flex-shrink: 0; }
+.service figure { min-width: 0; }
+.service figure button { aspect-ratio: 16/9; }

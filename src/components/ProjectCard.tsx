@@ -8,10 +8,11 @@ import { formatProjectMeta } from "@/lib/projects";
 
 interface ProjectCardProps {
   project: Project;
+  from?: string;
   showMetaBelow?: boolean;
 }
 
-export function ProjectCard({ project, showMetaBelow = true }: ProjectCardProps) {
+export function ProjectCard({ project, from = "work", showMetaBelow = true }: ProjectCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const handleEnter = () => {
@@ -29,9 +30,9 @@ export function ProjectCard({ project, showMetaBelow = true }: ProjectCardProps)
   };
 
   return (
-    <article className="group">
+    <article id={`card-${project.slug}`} className="group">
       <Link
-        href={`/work/${project.slug}`}
+        href={`/work/${project.slug}?from=${from === "work" ? from : "filter-" + from}`}
         className="block"
         onMouseEnter={handleEnter}
         onMouseLeave={handleLeave}

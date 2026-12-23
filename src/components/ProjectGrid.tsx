@@ -4,12 +4,14 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 
 interface ProjectGridProps {
   projects: Project[];
+  from?: string;
   showMetaBelow?: boolean;
   className?: string;
 }
 
 export function ProjectGrid({
   projects,
+  from,
   showMetaBelow = true,
   className,
 }: ProjectGridProps) {
@@ -23,7 +25,7 @@ export function ProjectGrid({
           delay={index % 2 === 0 ? 0 : 100}
           className={project.wide ? "md:col-span-2" : undefined}
         >
-          <ProjectCard project={project} showMetaBelow={showMetaBelow} />
+          <ProjectCard from={from} project={project} showMetaBelow={showMetaBelow} />
         </ScrollReveal>
       ))}
     </div>

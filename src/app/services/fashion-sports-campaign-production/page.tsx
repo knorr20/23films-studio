@@ -79,7 +79,7 @@ export default function FashionSportsCampaignPage() {
       <div className="max-content">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-12">
           <div className="[container-type:inline-size]">
-            <Link href="/services" className="link-arrow text-caption -mt-3 mb-1 min-h-11">
+            <Link href="/services#fashion-sports" className="link-arrow text-caption -mt-3 mb-1 min-h-11">
               <span aria-hidden="true">←</span> Services
             </Link>
             <h1 className="font-display text-[clamp(1.5rem,9.7cqw,3.5rem)] leading-[1.06] tracking-[0.035em] uppercase sm:text-[clamp(2rem,7.65cqw,3.75rem)]">
@@ -96,7 +96,7 @@ export default function FashionSportsCampaignPage() {
               Start a Campaign <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ServiceFilm film={featured} priority />
+          <ServiceFilm from="fashion-sports" film={featured} priority />
         </div>
 
         <section className="mt-16 md:mt-24" aria-labelledby="campaigns">
@@ -111,7 +111,7 @@ export default function FashionSportsCampaignPage() {
           <LineReveal className="my-6 md:my-9" />
           <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:gap-x-9">
             {campaigns.map((film) => (
-              <ServiceFilm key={film.slug} film={film} />
+              <ServiceFilm from="fashion-sports" key={film.slug} film={film} />
             ))}
           </div>
         </section>

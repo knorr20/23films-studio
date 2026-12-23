@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { DM_Sans, Inter } from "next/font/google";
-import { SiteFrame } from "@/components/SiteFrame";
+import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { siteConfig } from "@/data/site";
 import { buildSiteJsonLd, createPageMetadata, pageSeo } from "@/lib/seo";
@@ -21,7 +21,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   ...createPageMetadata(pageSeo.home),
   manifest: "/manifest.json",
-  themeColor: "#0a0a0a",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
@@ -31,6 +30,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#0a0a0a",
   viewportFit: "cover",
 };
 
@@ -48,7 +48,9 @@ export default function RootLayout({
             __html: JSON.stringify(buildSiteJsonLd()),
           }}
         />
-        <SiteFrame footer={<Footer />}>{children}</SiteFrame>
+        <Header />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

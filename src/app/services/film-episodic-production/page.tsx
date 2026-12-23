@@ -94,7 +94,7 @@ export default function FilmEpisodicProductionPage() {
       <div className="max-content">
         <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.04fr)] lg:gap-12">
           <div className="[container-type:inline-size]">
-            <Link href="/services" className="link-arrow text-caption -mt-3 mb-1 min-h-11">
+            <Link href="/services#film-episodic" className="link-arrow text-caption -mt-3 mb-1 min-h-11">
               <span aria-hidden="true">←</span> Services
             </Link>
             <h1 className="font-display text-[clamp(1.5rem,10.8cqw,3.75rem)] leading-[1.05] tracking-[0.035em] uppercase">
@@ -111,7 +111,7 @@ export default function FilmEpisodicProductionPage() {
               Discuss Your Script <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <ServiceFilm film={featured} priority stackedCaption />
+          <ServiceFilm from="film-episodic" film={featured} priority stackedCaption />
         </div>
 
         <section className="mt-16 md:mt-24" aria-labelledby="shorts">
@@ -126,7 +126,7 @@ export default function FilmEpisodicProductionPage() {
           <LineReveal className="my-6 md:my-9" />
           <div className="grid gap-x-6 gap-y-10 lg:grid-cols-3">
             {shorts.map((film) => (
-              <ServiceFilm
+              <ServiceFilm from="film-episodic"
                 key={film.slug}
                 film={film}
                 stackedCaption

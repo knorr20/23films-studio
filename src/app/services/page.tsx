@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ServiceFilm } from "./ServiceFilm";
 import Link from "next/link";
 import { additionalServices, services } from "@/data/services";
 import { siteConfig } from "@/data/site";
@@ -52,7 +52,8 @@ export default function ServicesPage() {
 
           return (
             <details
-              key={service.projectSlug}
+              key={service.id}
+              id={service.id}
               className={styles.service}
               name="production-services"
               open={index === 0}
@@ -84,26 +85,13 @@ export default function ServicesPage() {
                   </div>
                 </div>
                 {project && (
-                  <figure>
-                    <div className={styles.frame}>
-                      <Image
-                        fill
-                        src={project.thumbnail}
-                        alt={service.imageAlt}
-                        sizes="(max-width: 740px) 90vw, (min-width: 1555px) 626px, 42vw"
-                        loading={index === 0 ? "eager" : "lazy"}
-                      />
-                    </div>
-                    <figcaption>
-                      <span>{caption}</span>
-                      <Link
-                        href={`/work/${project.slug}`}
-                        aria-label={`View project — ${caption}`}
-                      >
-                        View project <span aria-hidden="true">↗</span>
-                      </Link>
-                    </figcaption>
-                  </figure>
+                  <ServiceFilm
+                    film={{ slug: project.slug, title: caption ?? project.title, credit: "", alt: service.imageAlt }}
+                    from={`catalog-${service.id}`}
+                    catalog
+                    priority={index === 0}
+                    sizes="(max-width: 740px) 90vw, (min-width: 1555px) 626px, 42vw"
+                  />
                 )}
               </div>
             </details>

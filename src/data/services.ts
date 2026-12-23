@@ -1,4 +1,5 @@
 export interface Service {
+  id: string;
   title: string;
   description: string;
   projectSlug: string;
@@ -17,6 +18,7 @@ export interface AdditionalService {
 
 export const services: Service[] = [
   {
+    id: "commercial",
     title: "Commercial & Brand Films",
     description:
       "We work with agencies and brand teams to turn a brief into a commercial. We can plan one shoot for the main film, vertical ads and campaign photography.",
@@ -27,6 +29,7 @@ export const services: Service[] = [
     detailLabel: "Explore commercial production",
   },
   {
+    id: "music-videos",
     title: "Music Video Production",
     description:
       "Send us the track and any references you have. We develop a visual treatment around the music, direct the shoot and cut the video with the artist and label.",
@@ -38,6 +41,7 @@ export const services: Service[] = [
       "A man pushing a shopping cart through a library while a woman reclines inside it and reaches upward",
   },
   {
+    id: "fashion-sports",
     title: "Fashion & Sports",
     description:
       "We shoot campaign films and stills for fashion and sports brands. We plan the lighting and movement around the athlete or model, from full looks to close details.",
@@ -49,6 +53,7 @@ export const services: Service[] = [
       "Ziaire Williams in silhouette beside a basketball in the LUCENT campaign",
   },
   {
+    id: "automotive",
     title: "Automotive Video Production",
     description:
       "We film cars on the road and the people who build and customize them. See how we approach a driving sequence, a model launch or a film for a workshop.",
@@ -58,6 +63,7 @@ export const services: Service[] = [
     imageAlt: "A blue Porsche GT3 seen from a low angle on a city street",
   },
   {
+    id: "film-episodic",
     title: "Film & Episodic",
     description:
       "We work with directors and producers on shorts, features and scripted series. Bring us a script and we’ll map out the visual approach, crew and shooting schedule.",
@@ -68,6 +74,7 @@ export const services: Service[] = [
       "A woman in a red dress floating underwater, her hair drifting around her",
   },
   {
+    id: "corporate",
     title: "Corporate Video",
     description:
       "We film founder stories, interviews and events. We pair conversations with footage of your team at work, then edit the material for your website or next presentation.",
@@ -77,6 +84,7 @@ export const services: Service[] = [
       "A person in headphones seen from behind, facing a wall of video screens",
   },
   {
+    id: "real-estate",
     title: "Real Estate",
     description:
       "We make property films for agents, architects and developers. We plan each shot around the light, the materials and the way one room leads into the next.",

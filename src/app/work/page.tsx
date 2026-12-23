@@ -46,7 +46,7 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
 
   return (
     <>
-      <section className="section-padding pt-[calc(8rem+env(safe-area-inset-top,0px))] md:pt-[calc(10rem+env(safe-area-inset-top,0px))]">
+      <section className="section-padding pt-[calc(var(--header-offset)+2.5rem)] md:pt-[calc(var(--header-offset)+4rem)]">
         <div className="max-content">
           <ScrollReveal>
             <p className="text-caption mb-4">Portfolio</p>
@@ -62,7 +62,7 @@ export default async function WorkPage({ searchParams }: WorkPageProps) {
           </div>
 
           <div className="mt-12">
-            <ProjectGrid projects={filtered} />
+            <ProjectGrid from={category === "all" ? "work" : category} projects={filtered} />
           </div>
         </div>
       </section>

@@ -30,7 +30,7 @@ export function WorkFilters({ active }: WorkFiltersProps) {
   };
 
   return (
-    <div className="flex flex-wrap gap-x-8 gap-y-1 border-b border-border pb-6">
+    <div className="grid grid-cols-2 justify-items-start gap-x-4 gap-y-1 border-b border-border pb-5 min-[520px]:flex min-[520px]:flex-wrap min-[520px]:gap-x-6 md:gap-x-8 md:pb-6">
       {filters.map((filter) => {
         const isActive = active === filter.value;
         return (

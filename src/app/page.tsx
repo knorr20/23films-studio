@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { siteConfig as studio, trustedClients } from "@/data/site";
+import { trustedClients } from "@/data/site";
 import { vimeoPublications } from "@/data/vimeo-metadata";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
-import { HomeNav, HomeServices, ProjectBrief, ProjectButton } from "./HomeControls";
+import { ContactDetails } from "@/components/Footer";
 import s from "./home.module.css";
 
 export const metadata: Metadata = createPageMetadata(pageSeo.home);
@@ -57,13 +57,13 @@ const selected = [
 
 function SelectedWork() {
   return (
-    <section id="work" className={s.work} aria-labelledby="workTitle">
+    <section id="work" tabIndex={-1} className={s.work} aria-labelledby="workTitle">
       <h2 className="sr-only" id="workTitle">
         Selected Work
       </h2>
       <div className={s.gallery}>
         {selected.map(([slug, image, title, type, alt], index) => (
-          <Link className={s.project} href={`/work/${slug}`} key={slug} prefetch={false}>
+          <Link className={s.project} href={`/work/${slug}?from=selected`} id={`selected-${slug}`} key={slug} prefetch={false}>
             <div className={s.crop}>
               <Image
                 src={`/home/${image}.webp`}
@@ -85,75 +85,9 @@ function SelectedWork() {
         <Link className={s.under} href="/work">
           View all work
         </Link>
+        <Link className={s.under} href="/services">Explore our services</Link>
       </div>
     </section>
-  );
-}
-
-function ContactDetails() {
-  return (
-    <>
-      <a href={`mailto:${studio.email}`}>{studio.email}</a>
-      {studio.phones.map((phone, i) => (
-        <a key={phone} href={`tel:${studio.phoneLinks[i]}`}>
-          {phone}
-        </a>
-      ))}
-      <ProjectButton />
-    </>
-  );
-}
-
-function HomeFooter() {
-  const { address, social } = studio;
-  return (
-    <footer className={s.ruled}>
-      <div className={s.wrap}>
-        <div className={s.footerGrid}>
-          <div className={s.brand}>
-            <a href="#home" aria-label="23 Films home">
-              <Image src="/logo.png" width={42} height={41} alt={studio.name} unoptimized />
-            </a>
-            <p className={s.kicker}>{studio.tagline}</p>
-            <p>{studio.footerNote}</p>
-          </div>
-          <div>
-            <p className={s.kicker}>Explore</p>
-            <Link href="/work">Work</Link>
-            <Link href="/services">Services</Link>
-            <Link href="/about">About</Link>
-            <Link href="/contact">Contact</Link>
-          </div>
-          <div>
-            <p className={s.kicker}>Contact</p>
-            <ContactDetails />
-          </div>
-          <div>
-            <p className={s.kicker}>Studio</p>
-            <a href={studio.studioRentalUrl} target="_blank" rel="noopener noreferrer">
-              Studio Rental
-            </a>
-            <address>
-              {address.street}
-              <br />
-              {address.city}, {address.region} {address.postalCode}
-            </address>
-          </div>
-        </div>
-        <div className={`${s.bottom} ${s.ruled}`}>
-          <small>
-            © {new Date().getFullYear()} {studio.legalName}
-          </small>
-          <div>
-            {Object.entries(social).map(([name, url]) => (
-              <a key={name} href={url} target="_blank" rel="noopener noreferrer">
-                {name}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </footer>
   );
 }
 
@@ -166,12 +100,9 @@ export default function HomePage() {
 
   return (
     <div className={s.site}>
-      <HomeNav />
-      <main>
         <Hero vimeoId={vimeoId} slug={slug} duration={duration} />
         <div className={s.wrap}>
           <SelectedWork />
-          <HomeServices />
           <section className={`${s.ruled} ${s.clients}`} aria-labelledby="clientTitle">
             <h2 className={s.kicker} id="clientTitle">
               Selected Clients
@@ -192,9 +123,6 @@ export default function HomePage() {
             </div>
           </section>
         </div>
-      </main>
-      <HomeFooter />
-      <ProjectBrief />
     </div>
   );
 }
