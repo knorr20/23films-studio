@@ -99,6 +99,12 @@ export const pageSeo = {
       "23 Films produces car commercials and automotive films in Los Angeles. Watch the Porsche GT3, Lamborghini Aventador and Aston Martin Vantage V12 in motion.",
     path: "/services/automotive-video-production",
   },
+  filmEpisodic: {
+    title: "Film & Episodic Production in Los Angeles | 23 Films",
+    description:
+      "23 Films produces feature films, shorts and scripted series in Los Angeles. Watch the Beauty of Poverty teaser and explore our approach to episodic production.",
+    path: "/services/film-episodic-production",
+  },
   about: {
     title: "About 23 Films | Los Angeles Production Company",
     description:
@@ -240,6 +246,7 @@ const serviceTypes = {
   musicVideo: "Music Video Production",
   fashionSports: "Fashion & Sports Campaign Production",
   automotive: "Automotive Video Production",
+  filmEpisodic: "Film & Episodic Production",
 } as const;
 
 type ServiceKey = keyof typeof serviceTypes;

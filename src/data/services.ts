@@ -62,6 +62,8 @@ export const services: Service[] = [
     description:
       "We work with directors and producers on shorts, features and scripted series. Bring us a script and we’ll map out the visual approach, crew and shooting schedule.",
     projectSlug: "sandy-aouad-beauty-of-poverty",
+    detailHref: "/services/film-episodic-production",
+    detailLabel: "Explore film & episodic production",
     imageAlt:
       "A woman in a red dress floating underwater, her hair drifting around her",
   },

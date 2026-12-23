@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services/music-video-production",
     "/services/fashion-sports-campaign-production",
     "/services/automotive-video-production",
+    "/services/film-episodic-production",
     "/about",
     "/contact",
   ].map((path) => pageEntry(path, "monthly", path === "" ? 1 : 0.8));
