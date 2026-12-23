@@ -81,6 +81,12 @@ export const pageSeo = {
       "23 Films produces commercials and brand films in Los Angeles. Watch work for LUCENT and RR Auto-Group and send us a brief for your next campaign.",
     path: "/services/commercial-video-production",
   },
+  musicVideo: {
+    title: "Music Video Production in Los Angeles | 23 Films",
+    description:
+      "23 Films produces music videos in Los Angeles for artists and labels. Watch Hollow, Humans and Culture, then send us your track for a treatment and estimate.",
+    path: "/services/music-video-production",
+  },
   about: {
     title: "About 23 Films | Los Angeles Production Company",
     description:
@@ -217,14 +223,21 @@ export function buildVideoJsonLd(project: Project) {
   };
 }
 
-export function buildCommercialServiceJsonLd() {
+const serviceTypes = {
+  commercial: "Commercial Video Production",
+  musicVideo: "Music Video Production",
+} as const;
+
+type ServiceKey = keyof typeof serviceTypes;
+
+export function buildServiceJsonLd(key: ServiceKey) {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "Commercial Video Production in Los Angeles",
-    description: pageSeo.commercial.description,
-    url: absoluteUrl(pageSeo.commercial.path),
-    serviceType: "Commercial Video Production",
+    name: `${serviceTypes[key]} in Los Angeles`,
+    description: pageSeo[key].description,
+    url: absoluteUrl(pageSeo[key].path),
+    serviceType: serviceTypes[key],
     provider: { "@id": ORG_ID },
     areaServed: {
       "@type": "City",
@@ -233,7 +246,7 @@ export function buildCommercialServiceJsonLd() {
   };
 }
 
-export function buildCommercialBreadcrumbJsonLd() {
+export function buildServiceBreadcrumbJsonLd(key: ServiceKey) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -253,11 +266,19 @@ export function buildCommercialBreadcrumbJsonLd() {
       {
         "@type": "ListItem",
         position: 3,
-        name: "Commercial Video Production in Los Angeles",
-        item: absoluteUrl(pageSeo.commercial.path),
+        name: `${serviceTypes[key]} in Los Angeles`,
+        item: absoluteUrl(pageSeo[key].path),
       },
     ],
   };
+}
+
+export function buildCommercialServiceJsonLd() {
+  return buildServiceJsonLd("commercial");
+}
+
+export function buildCommercialBreadcrumbJsonLd() {
+  return buildServiceBreadcrumbJsonLd("commercial");
 }
 
 export function buildBreadcrumbJsonLd(project: Project) {

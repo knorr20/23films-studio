@@ -31,6 +31,8 @@ export const services: Service[] = [
     description:
       "Send us the track and any references you have. We develop a visual treatment around the music, direct the shoot and cut the video with the artist and label.",
     projectSlug: "morten-artbat-hollow",
+    detailHref: "/services/music-video-production",
+    detailLabel: "Explore music video production",
     projectCaption: "Hollow — MORTEN & ARTBAT feat. Bonn",
     imageAlt:
       "A man pushing a shopping cart through a library while a woman reclines inside it and reaches upward",
