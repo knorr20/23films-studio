@@ -11,7 +11,7 @@ export function ContactCta() {
           <div>
             <p className="text-caption mb-4">Get in touch</p>
             <h2 className="font-display text-3xl text-display text-text md:text-5xl">
-              Let&apos;s Create Something
+              Let’s Create Together
             </h2>
           </div>
           <div className="flex flex-col gap-3 text-base text-text-muted">
