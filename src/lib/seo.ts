@@ -93,6 +93,12 @@ export const pageSeo = {
       "23 Films shoots fashion campaigns, athlete films and product photography in Los Angeles. Watch LUCENT with Ziaire Williams and Forge with Sam Asghari.",
     path: "/services/fashion-sports-campaign-production",
   },
+  automotive: {
+    title: "Automotive Video Production in Los Angeles | 23 Films",
+    description:
+      "23 Films produces car commercials and automotive films in Los Angeles. Watch the Porsche GT3, Lamborghini Aventador and Aston Martin Vantage V12 in motion.",
+    path: "/services/automotive-video-production",
+  },
   about: {
     title: "About 23 Films | Los Angeles Production Company",
     description:
@@ -233,6 +239,7 @@ const serviceTypes = {
   commercial: "Commercial Video Production",
   musicVideo: "Music Video Production",
   fashionSports: "Fashion & Sports Campaign Production",
+  automotive: "Automotive Video Production",
 } as const;
 
 type ServiceKey = keyof typeof serviceTypes;

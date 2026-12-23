@@ -8,7 +8,8 @@
 export const pageLastModified: Record<string, string> = {
   "/": "2026-12-21T19:59:42-08:00",
   "/work": "2026-12-21T21:59:01-08:00",
-  "/services": "2026-12-22T18:47:15-08:00",
+  "/services": "2026-12-22T19:05:34-08:00",
+  "/services/automotive-video-production": "2026-12-22T19:05:34-08:00",
   "/services/fashion-sports-campaign-production": "2026-12-22T18:47:15-08:00",
   "/services/music-video-production": "2026-12-22T18:23:50-08:00",
   "/services/commercial-video-production": "2026-12-22T16:01:38-08:00",

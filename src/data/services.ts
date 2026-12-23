@@ -49,6 +49,15 @@ export const services: Service[] = [
       "Ziaire Williams in silhouette beside a basketball in the LUCENT campaign",
   },
   {
+    title: "Automotive Video Production",
+    description:
+      "We film cars on the road and the people who build and customize them. See how we approach a driving sequence, a model launch or a film for a workshop.",
+    projectSlug: "porsche-gt3",
+    detailHref: "/services/automotive-video-production",
+    detailLabel: "Explore automotive production",
+    imageAlt: "A blue Porsche GT3 seen from a low angle on a city street",
+  },
+  {
     title: "Film & Episodic",
     description:
       "We work with directors and producers on shorts, features and scripted series. Bring us a script and we’ll map out the visual approach, crew and shooting schedule.",
