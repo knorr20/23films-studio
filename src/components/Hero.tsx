@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ProjectButton } from "@/app/HomeControls";
 import { VimeoPlayer } from "./VimeoPlayer";
@@ -119,6 +119,9 @@ export function Hero({
           Watch Showreel <span className={s.time}>{duration}</span>
         </button>
       </div>
+      <a className={s.workCue} href="#work" aria-label="Scroll to selected work">
+        <ChevronDown aria-hidden size={26} strokeWidth={1.3} />
+      </a>
       <dialog
         ref={dialog}
         className={s.modal}
