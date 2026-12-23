@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { additionalServices, services } from "@/data/services";
-import { ContactCta } from "@/components/ContactCta";
-import { ScrollReveal, LineReveal } from "@/components/ScrollReveal";
+import { siteConfig } from "@/data/site";
 import { getProjectBySlug } from "@/lib/projects";
 import { createPageMetadata, pageSeo } from "@/lib/seo";
+import ServicesAccordion from "./ServicesAccordion";
+import styles from "./services-index.module.css";
 
 const servicesMetadata = createPageMetadata(pageSeo.services);
 
@@ -34,118 +35,128 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesPage() {
-  const serviceProjects = services.map((service) => ({
-    service,
-    project: getProjectBySlug(service.projectSlug),
-  }));
-
   return (
-    <>
-      <section className="section-padding pt-[calc(8rem+env(safe-area-inset-top,0px))] md:pt-[calc(10rem+env(safe-area-inset-top,0px))]">
-        <div className="max-content">
-          <ScrollReveal>
-            <p className="text-caption mb-4">What we do</p>
-            <h1 className="font-display text-4xl text-display text-text md:text-6xl">
-              Services
-            </h1>
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-text-muted">
-              23 Films is an independent, full-service production company based
-              in Los Angeles. We produce commercials, brand campaigns, music
-              videos, films and original series, from creative development to
-              final delivery.
-            </p>
-          </ScrollReveal>
+    <article className={styles.page} aria-labelledby="services-heading">
+      <div className={styles.intro}>
+        <h1 id="services-heading">Services</h1>
+        <p>
+          We produce commercials, music videos and films in Los Angeles, from
+          the first treatment to the final cut.
+        </p>
+      </div>
 
-          <LineReveal className="my-16" />
+      <ServicesAccordion>
+        {services.map((service, index) => {
+          const project = getProjectBySlug(service.projectSlug);
+          const caption = service.projectCaption ?? project?.title;
 
-          <div className="grid grid-cols-1 gap-x-0.5 gap-y-8 md:grid-cols-2 md:gap-y-12">
-            {serviceProjects.map(({ service, project }, index) => {
-              if (!project) return null;
-
-              return (
-                <ScrollReveal
-                  key={service.title}
-                  delay={(index % 2) * 100}
-                  className="h-full"
-                >
-                  <article className="flex h-full flex-col">
-                    <Link href={`/work/${project.slug}`} className="group block">
-                      <div className="relative aspect-video overflow-hidden bg-bg-elevated">
-                        <Image
-                          src={project.thumbnail}
-                          alt={service.imageAlt}
-                          fill
-                          className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                        <div className="absolute inset-0 bg-overlay opacity-0 transition-opacity duration-[600ms] group-hover:opacity-100" />
-                      </div>
+          return (
+            <details
+              key={service.projectSlug}
+              className={styles.service}
+              name="production-services"
+              open={index === 0}
+            >
+              <summary>
+                <h2>
+                  <span aria-hidden="true" className={styles.num}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span>{service.title}</span>
+                  <span aria-hidden="true" className={styles.indicator} />
+                </h2>
+              </summary>
+              <div className={styles.content}>
+                <div className={styles.blurb}>
+                  <p>{service.description}</p>
+                  <div className={styles.actions}>
+                    {service.detailHref && service.detailLabel && (
+                      <Link
+                        className={styles.deep}
+                        href={service.detailHref}
+                      >
+                        {service.detailLabel} <span aria-hidden="true">→</span>
+                      </Link>
+                    )}
+                    <Link href="/contact">
+                      Start a project <span aria-hidden="true">→</span>
                     </Link>
-                    <h2 className="mt-4 font-display text-xl text-display text-text md:text-2xl">
-                      {service.title}
-                    </h2>
-                    <p className="mt-[10px] max-w-md text-base leading-relaxed text-text-muted">
-                      {service.description}
-                    </p>
-                    <div className="mt-auto flex flex-col items-start gap-3 pt-4">
+                  </div>
+                </div>
+                {project && (
+                  <figure>
+                    <div className={styles.frame}>
+                      <Image
+                        fill
+                        src={project.thumbnail}
+                        alt={service.imageAlt}
+                        sizes="(max-width: 740px) 90vw, (min-width: 1555px) 626px, 42vw"
+                        loading={index === 0 ? "eager" : "lazy"}
+                      />
+                    </div>
+                    <figcaption>
+                      <span>{caption}</span>
                       <Link
                         href={`/work/${project.slug}`}
-                        className="inline-flex text-nav link-arrow text-text"
+                        aria-label={`View project — ${caption}`}
                       >
-                        View project →
+                        View project <span aria-hidden="true">↗</span>
                       </Link>
-                      {service.detailHref && service.detailLabel ? (
-                        <Link
-                          href={service.detailHref}
-                          className="inline-flex text-nav link-arrow text-text"
-                        >
-                          {service.detailLabel}
-                        </Link>
-                      ) : null}
-                    </div>
-                  </article>
-                </ScrollReveal>
-              );
-            })}
-          </div>
+                    </figcaption>
+                  </figure>
+                )}
+              </div>
+            </details>
+          );
+        })}
+      </ServicesAccordion>
 
-          <div className="mt-20 md:mt-28">
-            <ScrollReveal>
-              <h2 className="font-display text-3xl text-display text-text md:text-5xl">
-                Additional Services
-              </h2>
-            </ScrollReveal>
-
-            <LineReveal className="my-12" />
-
-            <div className="grid gap-0 md:grid-cols-2">
-              {additionalServices.map((service, index) => (
-                <ScrollReveal key={service.title} delay={(index % 2) * 100}>
-                  <div className="border-b border-border py-10 pr-0 md:pr-12">
-                    <h3 className="font-display text-xl text-display text-text md:text-2xl">
-                      {service.title}
-                    </h3>
-                    <p className="mt-4 max-w-md text-base leading-relaxed text-text-muted">
-                      {service.description}
-                    </p>
-                    {service.href && service.linkLabel ? (
-                      <a
-                        href={service.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-5 inline-flex text-nav link-arrow text-text"
-                      >
-                        {service.linkLabel}
-                      </a>
-                    ) : null}
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
+      <section className={styles.process}>
+        <h2>
+          Concept <span>/</span> Production <span>/</span> Post
+        </h2>
+        <div className={styles.columns}>
+          <p>
+            We start with your brief and references, then agree on a treatment,
+            budget and schedule.
+          </p>
+          <p>
+            We bring the crew together and shoot at our North Hollywood studio
+            or on location.
+          </p>
+          <p>
+            We edit the film, finish color and sound, and deliver the cuts in
+            the formats you need.
+          </p>
         </div>
       </section>
-      <ContactCta />
-    </>
+
+      <section className={styles.also}>
+        <h2>Additional services</h2>
+        <div>
+          {additionalServices.map(({ title, href }) =>
+            href ? (
+              <a key={title} href={href} target="_blank" rel="noopener noreferrer">
+                {title} <span aria-hidden="true">↗</span>
+              </a>
+            ) : (
+              <span key={title}>{title}</span>
+            ),
+          )}
+        </div>
+      </section>
+
+      <section className={styles.final}>
+        <h2>
+          <Link href="/contact">
+            Start a project <span aria-hidden="true">→</span>
+          </Link>
+        </h2>
+        <div>
+          <p>Tell us what you’re making and when you need it.</p>
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        </div>
+      </section>
+    </article>
   );
 }

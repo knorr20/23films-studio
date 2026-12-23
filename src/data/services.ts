@@ -2,6 +2,7 @@ export interface Service {
   title: string;
   description: string;
   projectSlug: string;
+  projectCaption?: string;
   imageAlt: string;
   detailHref?: string;
   detailLabel?: string;
@@ -18,50 +19,54 @@ export const services: Service[] = [
   {
     title: "Commercial & Brand Films",
     description:
-      "We create commercials and brand films for product launches, advertising campaigns and digital platforms.",
+      "We work with agencies and brand teams to turn a brief into a commercial. We can plan one shoot for the main film, vertical ads and campaign photography.",
     projectSlug: "lamborghini-aventador",
     imageAlt:
       "White Lamborghini Aventador parked on a coastal road beneath a dark, cloudy sky",
     detailHref: "/services/commercial-video-production",
-    detailLabel: "Commercial production →",
-  },
-  {
-    title: "Fashion & Sports Campaigns",
-    description:
-      "Campaign films, photography and social content for fashion, lifestyle and performance brands.",
-    projectSlug: "lucent-ziaire-williams",
-    imageAlt:
-      "Ziaire Williams in silhouette beside a basketball in the LUCENT campaign",
+    detailLabel: "Explore commercial production",
   },
   {
     title: "Music Video Production",
     description:
-      "Music videos for artists and record labels, from creative treatments and production design to cinematography and post-production.",
+      "Send us the track and any references you have. We develop a visual treatment around the music, direct the shoot and cut the video with the artist and label.",
     projectSlug: "morten-artbat-hollow",
+    projectCaption: "Hollow — MORTEN & ARTBAT feat. Bonn",
     imageAlt:
       "A man pushing a shopping cart through a library while a woman reclines inside it and reaches upward",
   },
   {
-    title: "Film & Episodic Production",
+    title: "Fashion & Sports",
     description:
-      "Production for short films, feature films and scripted series, working with directors, producers and independent filmmakers.",
+      "We shoot campaign films and stills for fashion and sports brands. We plan the lighting and movement around the athlete or model, from full looks to close details.",
+    projectSlug: "lucent-ziaire-williams",
+    projectCaption: "LUCENT — Ziaire Williams",
+    imageAlt:
+      "Ziaire Williams in silhouette beside a basketball in the LUCENT campaign",
+  },
+  {
+    title: "Film & Episodic",
+    description:
+      "We work with directors and producers on shorts, features and scripted series. Bring us a script and we’ll map out the visual approach, crew and shooting schedule.",
     projectSlug: "sandy-aouad-beauty-of-poverty",
     imageAlt:
       "A woman in a red dress floating underwater, her hair drifting around her",
   },
   {
-    title: "Corporate Video Production",
+    title: "Corporate Video",
     description:
-      "Company films, executive interviews, founder stories and event coverage for businesses and organizations.",
+      "We film founder stories, interviews and events. We pair conversations with footage of your team at work, then edit the material for your website or next presentation.",
     projectSlug: "growerev",
+    projectCaption: "GroweRev",
     imageAlt:
       "A person in headphones seen from behind, facing a wall of video screens",
   },
   {
-    title: "Real Estate Video Production",
+    title: "Real Estate",
     description:
-      "Cinematic property films for luxury real estate, architectural projects and residential developments.",
+      "We make property films for agents, architects and developers. We plan each shot around the light, the materials and the way one room leads into the next.",
     projectSlug: "estate-in-palma-de-mallorca-spain",
+    projectCaption: "Estate in Palma de Mallorca",
     imageAlt:
       "Modern white villa with a swimming pool, terrace, and palm trees in Mallorca, Spain",
   },
