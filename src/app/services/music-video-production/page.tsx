@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ScrollReveal, LineReveal } from "@/components/ScrollReveal";
 import { siteConfig } from "@/data/site";
-import { getVimeoPublication } from "@/data/vimeo-metadata";
 import { getProjectBySlug } from "@/lib/projects";
 import {
   buildServiceBreadcrumbJsonLd,
@@ -11,12 +9,12 @@ import {
   createPageMetadata,
   pageSeo,
 } from "@/lib/seo";
-import { VideoPreview } from "./VideoPreview";
+import { ServiceFilm } from "../ServiceFilm";
 
 const featured = {
   slug: "morten-artbat-hollow",
   title: "Hollow",
-  artist: "MORTEN & ARTBAT feat. Bonn",
+  credit: "MORTEN & ARTBAT feat. Bonn",
   alt: "A woman rides in a shopping cart between library shelves in Hollow.",
 };
 
@@ -24,13 +22,13 @@ const selected = [
   {
     slug: "artbat-braev-humans",
     title: "Humans",
-    artist: "ARTBAT feat. Braev",
+    credit: "ARTBAT feat. Braev",
     alt: "A woman in a red beanie shields her eyes from the sun in Humans.",
   },
   {
     slug: "morten-artbat-culture",
     title: "Culture",
-    artist: "MORTEN & ARTBAT",
+    credit: "MORTEN & ARTBAT",
     alt: "A hand reaches for the cassette deck of a silver boombox in Culture.",
   },
 ];
@@ -57,61 +55,6 @@ export const metadata: Metadata = {
   ...meta,
   twitter: { ...meta.twitter, images: ogImage ? [ogImage] : undefined },
 };
-
-function Film({
-  film,
-  priority = false,
-}: {
-  film: typeof featured;
-  priority?: boolean;
-}) {
-  const project = getProjectBySlug(film.slug);
-  if (!project) return null;
-  const publication = getVimeoPublication(project.slug);
-  const seconds = publication?.durationSeconds;
-  const time = seconds
-    ? [Math.floor(seconds / 60), seconds % 60]
-        .map((n) => String(n).padStart(2, "0"))
-        .join(":")
-    : undefined;
-
-  return (
-    <figure>
-      <VideoPreview
-        title={`${film.title} — ${film.artist}`}
-        vimeoId={project.vimeoId}
-        vimeoHash={project.vimeoHash}
-        duration={time}
-      >
-        <Image
-          src={project.thumbnail}
-          alt={film.alt}
-          fill
-          priority={priority}
-          sizes={
-            priority
-              ? "(min-width: 1536px) 744px, (min-width: 1024px) 50vw, 100vw"
-              : "(min-width: 1536px) 720px, (min-width: 768px) 50vw, 100vw"
-          }
-          className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.03]"
-        />
-      </VideoPreview>
-      <figcaption className="mt-3 grid grid-cols-[1fr_auto] items-center gap-x-3">
-        <p className="text-display text-xl md:text-2xl">{film.title}</p>
-        <p className="col-span-2 row-start-2 text-sm text-[#b5b5b5] md:text-base">
-          {film.artist}
-        </p>
-        <Link
-          href={`/work/${project.slug}`}
-          className="text-nav link-arrow col-start-2 row-start-1 -my-1 min-h-11"
-          aria-label={`View project — ${film.title}`}
-        >
-          View project <span aria-hidden="true">↗</span>
-        </Link>
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function MusicVideoProductionPage() {
   const structuredData = [
@@ -145,7 +88,7 @@ export default function MusicVideoProductionPage() {
               Start a Project <span aria-hidden="true">→</span>
             </Link>
           </div>
-          <Film film={featured} priority />
+          <ServiceFilm film={featured} priority />
         </div>
 
         <section className="mt-16 md:mt-24" aria-labelledby="selected-videos">
@@ -160,7 +103,7 @@ export default function MusicVideoProductionPage() {
           <LineReveal className="my-6 md:my-9" />
           <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:gap-x-9">
             {selected.map((film) => (
-              <Film key={film.slug} film={film} />
+              <ServiceFilm key={film.slug} film={film} />
             ))}
           </div>
         </section>

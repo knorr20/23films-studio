@@ -42,6 +42,8 @@ export const services: Service[] = [
     description:
       "We shoot campaign films and stills for fashion and sports brands. We plan the lighting and movement around the athlete or model, from full looks to close details.",
     projectSlug: "lucent-ziaire-williams",
+    detailHref: "/services/fashion-sports-campaign-production",
+    detailLabel: "Explore fashion & sports campaigns",
     projectCaption: "LUCENT — Ziaire Williams",
     imageAlt:
       "Ziaire Williams in silhouette beside a basketball in the LUCENT campaign",

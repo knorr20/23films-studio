@@ -87,6 +87,12 @@ export const pageSeo = {
       "23 Films produces music videos in Los Angeles for artists and labels. Watch Hollow, Humans and Culture, then send us your track for a treatment and estimate.",
     path: "/services/music-video-production",
   },
+  fashionSports: {
+    title: "Fashion & Sports Campaign Production in Los Angeles | 23 Films",
+    description:
+      "23 Films shoots fashion campaigns, athlete films and product photography in Los Angeles. Watch LUCENT with Ziaire Williams and Forge with Sam Asghari.",
+    path: "/services/fashion-sports-campaign-production",
+  },
   about: {
     title: "About 23 Films | Los Angeles Production Company",
     description:
@@ -226,6 +232,7 @@ export function buildVideoJsonLd(project: Project) {
 const serviceTypes = {
   commercial: "Commercial Video Production",
   musicVideo: "Music Video Production",
+  fashionSports: "Fashion & Sports Campaign Production",
 } as const;
 
 type ServiceKey = keyof typeof serviceTypes;
