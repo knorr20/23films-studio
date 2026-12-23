@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, X } from "lucide-react";
+import { ArrowDown, ChevronDown, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { ProjectButton } from "@/app/HomeControls";
 import { VimeoPlayer } from "./VimeoPlayer";
@@ -99,29 +99,35 @@ export function Hero({
         <h1 id="mainTitle">
           <span className="sr-only">23 Films — </span>Los Angeles Production Company
         </h1>
-        <button
-          className={s.playReel}
-          type="button"
-          aria-haspopup="dialog"
-          onClick={() => {
-            dialog.current?.showModal();
-            setPlaying(true);
-          }}
-        >
-          <span className={s.disc}>
-            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M6 3.8a.85.85 0 0 1 1.28-.74l13.62 8.2a.86.86 0 0 1 0 1.48l-13.62 8.2A.85.85 0 0 1 6 20.2Z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
-          Watch Showreel <span className={s.time}>{duration}</span>
-        </button>
+        <div className={s.heroActions}>
+          <button
+            className={s.playReel}
+            type="button"
+            aria-haspopup="dialog"
+            onClick={() => {
+              dialog.current?.showModal();
+              setPlaying(true);
+            }}
+          >
+            <span className={s.disc}>
+              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M6 3.8a.85.85 0 0 1 1.28-.74l13.62 8.2a.86.86 0 0 1 0 1.48l-13.62 8.2A.85.85 0 0 1 6 20.2Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+            Watch Showreel <span className={s.time}>{duration}</span>
+          </button>
+          <a className={s.workCue} href="#work" aria-label="Scroll to selected work">
+            <ChevronDown className={s.chevron} aria-hidden size={26} strokeWidth={1.3} />
+            <span className={s.workLabel}>
+              <span>Selected </span>Work
+              <ArrowDown aria-hidden size={20} strokeWidth={1.45} />
+            </span>
+          </a>
+        </div>
       </div>
-      <a className={s.workCue} href="#work" aria-label="Scroll to selected work">
-        <ChevronDown aria-hidden size={26} strokeWidth={1.3} />
-      </a>
       <dialog
         ref={dialog}
         className={s.modal}

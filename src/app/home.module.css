@@ -447,11 +447,16 @@ body:has(.mast[data-open="true"]) {
   isolation: isolate;
   display: grid;
   place-items: center;
-  /* Keep the fold at the current viewport edge, including mobile toolbar changes. */
   min-height: 100vh;
   min-height: 100dvh;
   padding: calc(var(--nav) + 2svh) var(--pad) calc(48px + var(--cue-inset));
   overflow: hidden;
+}
+.heroActions {
+  display: contents;
+}
+.workLabel {
+  display: none;
 }
 .workCue {
   position: absolute;
@@ -747,8 +752,7 @@ body:has(.mast[data-open="true"]) {
   .logo img {
     width: 34px;
   }
-  .navBar .under,
-  .playReel {
+  .navBar .under {
     font-size: 0.75rem;
   }
   .navBar nav {
@@ -854,9 +858,6 @@ body:has(.mast[data-open="true"]) {
   .send {
     padding: 10px 12px;
   }
-  .home {
-    --size: clamp(118px, min(46vw, 25svh), 204px);
-  }
   .crop {
     aspect-ratio: 1.63;
   }
@@ -865,24 +866,10 @@ body:has(.mast[data-open="true"]) {
     font-size: 0.75rem;
   }
   .playReel {
-    font-size: 0.75rem;
     gap: 11px;
-    margin-top: clamp(13px, 2.6svh, 24px);
-  }
-  .disc {
-    height: 32px;
   }
   .disc svg {
     width: 12px;
-  }
-  .time {
-    gap: 11px;
-  }
-  .time:before {
-    width: 15px;
-  }
-  .identity h1 {
-    margin-top: 3.45svh;
   }
   .caption h3 {
     font-size: 1rem;
@@ -897,13 +884,6 @@ body:has(.mast[data-open="true"]) {
     flex-wrap: wrap;
     letter-spacing: 0.085em;
     gap: 12px;
-  }
-  .identity h1 {
-    font-size: clamp(0.75rem, 3.04vw, 0.8125rem);
-    letter-spacing: 0.11em;
-  }
-  .time {
-    font-size: 0.75rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -940,10 +920,6 @@ body:has(.mast[data-open="true"]) {
 }
 
 @media (max-width: 355px) {
-  .identity h1 {
-    letter-spacing: 0.06em;
-  }
-
   .site .navBar .under {
     letter-spacing: 0.084em;
   }
@@ -951,5 +927,128 @@ body:has(.mast[data-open="true"]) {
 @media (prefers-reduced-motion: no-preference) {
   .signature[data-phase="starting"] img {
     animation: waitForMark 1.55s step-end;
+  }
+}
+
+/* A title frame between two rows of controls on phones and tablets. */
+@media (max-width: 1024px), (any-pointer: coarse) {
+  .home {
+    --size: clamp(144px, min(39vw, 36svh), 402px);
+    --baseline: max(24px, calc(var(--bar-height) / 2));
+    --foot: max(env(safe-area-inset-bottom, 0px), calc(var(--baseline) - 24px));
+    min-height: 100svh;
+    padding-block: var(--nav) calc(var(--foot) + 48px + var(--baseline));
+    /* Keep the composition steady as browser controls retract. */
+    margin-bottom: calc(100lvh - 100svh + 2px);
+  }
+  .identity h1 {
+    margin-top: clamp(22px, 4svh, 50px);
+    font-size: clamp(0.8125rem, 1.23vw, 1rem);
+    letter-spacing: 0.17em;
+  }
+  .heroActions {
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 var(--foot);
+    width: min(calc(100% - 2 * var(--pad)), 1630px);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(12px, 2.6vw, 44px);
+  }
+  .heroActions::before {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #ffffff26;
+  }
+  .playReel,
+  .workCue {
+    font: 450 clamp(0.8125rem, 0.98vw, 1rem) / 1.4 var(--font-inter), sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: inherit;
+    min-height: 48px;
+  }
+  .playReel {
+    order: -1;
+    margin: 0;
+  }
+  .disc {
+    height: 40px;
+  }
+  .workCue {
+    position: static;
+    width: auto;
+    transform: none;
+  }
+  .chevron {
+    display: none;
+  }
+  .workLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+  }
+  .workLabel svg {
+    margin-left: 0.4em;
+  }
+}
+@media (max-width: 680px) {
+  .home {
+    --size: min(52vw, 32svh, 268px);
+    --foot: max(24px, 4svh, env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--foot) + 58px);
+  }
+  .identity h1 {
+    font-size: clamp(0.75rem, 3.04vw, 0.8125rem);
+    letter-spacing: 0.12em;
+    margin-top: clamp(20px, 3.6svh, 32px);
+  }
+  .heroActions::before,
+  .workLabel span {
+    display: none;
+  }
+  .playReel,
+  .workCue {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  .disc {
+    height: 36px;
+  }
+  .time {
+    display: none;
+  }
+}
+@media (max-width: 355px) {
+  .identity h1 {
+    letter-spacing: 0.06em;
+  }
+}
+@media (max-height: 545px) and (max-width: 1024px),
+       (max-height: 545px) and (any-pointer: coarse) {
+  .home {
+    --size: min(34svh, 36vw, 155px);
+    --foot: max(6px, env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(var(--foot) + 54px);
+  }
+  .identity h1 {
+    margin-top: 12px;
+    font-size: 0.75rem;
+  }
+  .disc {
+    height: 32px;
+  }
+}
+/* Mobile Safari paints page content behind its translucent bottom controls,
+   beyond the small viewport that holds the title and actions. */
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: browser) and (max-width: 680px),
+         (display-mode: browser) and (max-height: 545px) and (any-pointer: coarse) {
+    .home {
+      margin-bottom: max(112px, calc(100lvh - 100svh + 36px));
+    }
   }
 }
