@@ -96,7 +96,8 @@ export function Hero({
       <div className={s.identity}>
         <Signature />
         <h1 id="mainTitle">
-          <span className="sr-only">23 Films — </span>Los Angeles Production Company
+          <span className="sr-only">23 Films — </span>Independent Production Company{" "}
+          <span className={s.location}>Los Angeles</span>
         </h1>
         <div className={s.heroActions}>
           <button

@@ -476,6 +476,15 @@ body:has(.mast[data-open="true"]) {
   letter-spacing: 0.195em;
   text-align: center;
 }
+.location {
+  display: block;
+  margin-top: 0.45em;
+  color: #bdbdbc;
+  font-size: max(0.6875rem, 0.86em);
+  line-height: 1.35;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+}
 .caption p {
   white-space: nowrap;
   color: #989896;
