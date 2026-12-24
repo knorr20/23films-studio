@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
+import s from "@/app/work/work.module.css";
 import type { ProjectCategory } from "@/data/projects";
 
 const filters: { value: ProjectCategory | "all"; label: string }[] = [
@@ -30,7 +31,7 @@ export function WorkFilters({ active }: WorkFiltersProps) {
   };
 
   return (
-    <div className="grid grid-cols-2 justify-items-start gap-x-4 gap-y-1 border-b border-border pb-5 min-[520px]:flex min-[520px]:flex-wrap min-[520px]:gap-x-6 md:gap-x-8 md:pb-6">
+    <div role="group" aria-label="Filter projects" className={s.filters}>
       {filters.map((filter) => {
         const isActive = active === filter.value;
         return (
@@ -38,11 +39,6 @@ export function WorkFilters({ active }: WorkFiltersProps) {
             key={filter.value}
             type="button"
             onClick={() => setFilter(filter.value)}
-            className={`inline-flex min-h-11 min-w-11 items-end justify-center pb-3 text-nav transition-colors lg:min-h-0 lg:min-w-0 ${
-              isActive
-                ? "border-b border-text text-text"
-                : "border-b border-transparent text-text-muted hover:text-text"
-            }`}
             aria-pressed={isActive}
           >
             {filter.label}

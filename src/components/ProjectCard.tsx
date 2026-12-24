@@ -1,81 +1,54 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
-import type { Project } from "@/data/projects";
+import { PROJECT_CATEGORY_LABELS, type Project } from "@/data/projects";
 import { formatProjectMeta } from "@/lib/projects";
+import s from "@/app/work/work.module.css";
 
-interface ProjectCardProps {
-  project: Project;
-  from?: string;
-  showMetaBelow?: boolean;
+// Editorial labels are local to Work. Full credits remain on the project pages.
+const labels: Record<string, string> = {
+  "lucent-ziaire-williams": "LUCENT — Ziaire Williams",
+  "lamborghini-aventador": "Lamborghini Aventador",
+  "morten-artbat-hollow": "MORTEN & ARTBAT — Hollow",
+  "sam-asghari-forge": "Forge — Sam Asghari",
+  "estate-in-palma-de-mallorca-spain": "Engel & Völkers — Mallorca",
+  "new-video-for-nuvola-capitanio": "London’s Most Unique Penthouse",
+  "artbat-braev-humans": "ARTBAT ft. Braev — Humans",
+  "morten-artbat-culture": "MORTEN & ARTBAT — Culture",
+  "sandy-aouad-beauty-of-poverty": "Beauty of Poverty",
+};
+
+function cardTitle(project: Project) {
+  if (labels[project.slug]) return labels[project.slug];
+  const client = formatProjectMeta(project);
+  if (!client || client === "Original" || project.title.toLowerCase().includes(client.toLowerCase())) {
+    return project.title;
+  }
+  return `${client} — ${project.title}`;
 }
 
-export function ProjectCard({ project, from = "work", showMetaBelow = true }: ProjectCardProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  const handleEnter = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.currentTime = 0;
-    void video.play().catch(() => undefined);
-  };
-
-  const handleLeave = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.pause();
-    video.currentTime = 0;
-  };
-
+export function ProjectCard({ project, from, index }: {
+  project: Project;
+  from: string;
+  index: number;
+}) {
+  const origin = from === "work" ? from : "filter-" + from;
   return (
-    <article id={`card-${project.slug}`} className="group">
-      <Link
-        href={`/work/${project.slug}?from=${from === "work" ? from : "filter-" + from}`}
-        className="block"
-        onMouseEnter={handleEnter}
-        onMouseLeave={handleLeave}
-        onFocus={handleEnter}
-        onBlur={handleLeave}
-      >
-        <div className="project-card-media relative aspect-video overflow-hidden bg-bg-elevated">
+    <article id={`card-${project.slug}`}>
+      <Link href={`/work/${project.slug}?from=${origin}`} prefetch={false} className={s.project}>
+        <div className={s.cover}>
           <Image
             src={project.thumbnail}
-            alt={project.title}
+            alt=""
             fill
-            className="object-cover transition-transform duration-[600ms] ease-out group-hover:scale-[1.03]"
-            sizes={
-              project.wide
-                ? "(max-width: 1440px) 100vw, 1440px"
-                : "(max-width: 768px) 100vw, 50vw"
-            }
+            sizes="(max-width: 680px) 90vw, (min-width: 1790px) 806px, 45vw"
+            loading={index < 2 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : "auto"}
           />
-
-          {project.previewVideo && (
-            <video
-              ref={videoRef}
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-[600ms] group-focus-within:opacity-100 group-hover:opacity-100 max-md:hidden"
-              muted
-              loop
-              playsInline
-              preload="none"
-            >
-              <source src={project.previewVideo} type="video/mp4" />
-            </video>
-          )}
-
-          <div className="absolute inset-0 bg-overlay opacity-0 transition-opacity duration-[600ms] group-focus-within:opacity-100 group-hover:opacity-100" />
         </div>
-
-        {showMetaBelow && (
-          <div className="mt-3 flex flex-col gap-1 border-b border-transparent py-1 transition-colors group-hover:border-border">
-            <p className="text-nav text-text">{project.title}</p>
-            {formatProjectMeta(project) ? (
-              <p className="text-caption">{formatProjectMeta(project)}</p>
-            ) : null}
-          </div>
-        )}
+        <div className={s.caption}>
+          <h2>{cardTitle(project)}</h2>
+          <span>{PROJECT_CATEGORY_LABELS[project.category]}</span>
+        </div>
       </Link>
     </article>
   );

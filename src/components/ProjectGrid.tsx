@@ -1,32 +1,12 @@
 import type { Project } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
-import { ScrollReveal } from "@/components/ScrollReveal";
+import s from "@/app/work/work.module.css";
 
-interface ProjectGridProps {
-  projects: Project[];
-  from?: string;
-  showMetaBelow?: boolean;
-  className?: string;
-}
-
-export function ProjectGrid({
-  projects,
-  from,
-  showMetaBelow = true,
-  className,
-}: ProjectGridProps) {
+export function ProjectGrid({ projects, from }: { projects: Project[]; from: string }) {
   return (
-    <div
-      className={`grid grid-cols-1 md:grid-cols-2 ${className ?? "gap-0.5"}`}
-    >
+    <div className={s.grid}>
       {projects.map((project, index) => (
-        <ScrollReveal
-          key={project.slug}
-          delay={index % 2 === 0 ? 0 : 100}
-          className={project.wide ? "md:col-span-2" : undefined}
-        >
-          <ProjectCard from={from} project={project} showMetaBelow={showMetaBelow} />
-        </ScrollReveal>
+        <ProjectCard key={project.slug} from={from} project={project} index={index} />
       ))}
     </div>
   );

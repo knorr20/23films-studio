@@ -12,9 +12,27 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+// Only the Work listing is curated. Keep the complete archive for project URLs and SEO.
+const openingOrder = [
+  "lucent-ziaire-williams",
+  "lamborghini-aventador",
+  "morten-artbat-hollow",
+  "soda-please",
+  "lucent-out-to-sea",
+  "sandy-aouad-beauty-of-poverty",
+  "who-i-am",
+  "sam-asghari-forge",
+];
+const rank = (p: Project) => {
+  if (p.slug === "ben-pakulski") return openingOrder.length + 1;
+  const i = openingOrder.indexOf(p.slug);
+  return i < 0 ? openingOrder.length : i;
+};
+const portfolio = projects.filter(p => p.category !== "showreel").sort((a, b) => rank(a) - rank(b));
+
 export function getProjectsByCategory(category: ProjectCategory | "all"): Project[] {
-  if (category === "all") return projects;
-  return projects.filter((p) => p.category === category);
+  if (category === "all") return portfolio;
+  return portfolio.filter((p) => p.category === category);
 }
 
 export function getAdjacentProjects(slug: string): {
