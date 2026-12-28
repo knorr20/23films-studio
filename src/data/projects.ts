@@ -27,11 +27,13 @@ export interface Project {
   vimeoId: string;
   vimeoHash?: string;
   thumbnail: string;
+  preservePoster?: boolean;
   seoDescription?: string;
   previewVideo?: string;
   featured: boolean;
   description: string;
   stills?: string[];
+  stillsMetadata?: { width: number; height: number; alt: string[] };
   stillsFit?: "cover" | "contain";
   stillsLayout?: "stack" | "grid";
   wide?: boolean;
@@ -483,17 +485,36 @@ export const projects: Project[] = [
     vimeoId: "1258265555",
     vimeoHash: "3584923d1c",
     thumbnail: "/work/roses-and-lilies/cover.jpg",
+    preservePoster: true,
     featured: false,
     description:
       "A table set for two. White lilies between the plates. A record spinning in black and white. Jason Pierce plays Josh in this teaser produced by 23 Films Studio.",
     seoDescription:
       "Roses and Lilies is a narrative film produced by 23 Films Studio. Watch the 58-second teaser featuring Jason Pierce as Josh.",
     stills: [
-      "/work/roses-and-lilies/still01.jpg",
-      "/work/roses-and-lilies/still02.jpg",
-      "/work/roses-and-lilies/still03.jpg",
-      "/work/roses-and-lilies/still04.jpg",
+      "/work/roses-and-lilies/still01.webp",
+      "/work/roses-and-lilies/still02.webp",
+      "/work/roses-and-lilies/still03.webp",
+      "/work/roses-and-lilies/still04.webp",
+      "/work/roses-and-lilies/still05.webp",
+      "/work/roses-and-lilies/still06.webp",
+      "/work/roses-and-lilies/still07.webp",
+      "/work/roses-and-lilies/still08.webp",
     ],
+    stillsMetadata: {
+      width: 1891,
+      height: 2363,
+      alt: [
+        "A woman takes a phone call while watering plants in the garden.",
+        "Josh on the phone at home, with letters and prescription bottles in a drawer.",
+        "Josh reads a handwritten note and looks down.",
+        "Three close-ups of Josh in the amber light of the living room.",
+        "A house at night, a hand on a record player and a close-up of the stylus.",
+        "A close-up of Josh’s eyes, an embrace and a man lying on the floor.",
+        "A couple in silhouette between two shots of a record player.",
+        "A woman by the window and Josh sitting against a green wall.",
+      ],
+    },
     stillsFit: "contain",
     stillsLayout: "grid",
   },

@@ -141,7 +141,7 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
     path: "/work/roses-and-lilies",
     title: "Roses and Lilies | Film Teaser | 23 Films",
     description:
-      "Watch the teaser for Roses and Lilies, a narrative film produced by 23 Films Studio featuring Jason Pierce as Josh. See four stills from the film.",
+      "Watch the teaser for Roses and Lilies, a narrative film produced by 23 Films Studio featuring Jason Pierce as Josh. Explore eight triptychs of film stills.",
   },
   {
     path: "/work/who-i-am",

@@ -101,6 +101,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
           {project.stills && project.stills.length > 0 && (
             <ProjectStills
               images={project.stills}
+              metadata={project.stillsMetadata}
               title={project.title}
               fit={project.stillsFit}
               layout={project.stillsLayout}
