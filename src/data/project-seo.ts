@@ -139,9 +139,9 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
   },
   {
     path: "/work/roses-and-lilies",
-    title: "Roses and Lilies | Film Teaser | 23 Films",
+    title: "Roses and Lilies | Short Film Teaser | 23 Films",
     description:
-      "Watch the teaser for Roses and Lilies, a narrative film produced by 23 Films Studio featuring Jason Pierce as Josh. Explore eight triptychs of film stills.",
+      "Watch the teaser for Roses and Lilies, an original short film by 23 Films. Shot in Los Angeles, this psychological drama explores grief and the refusal to let go.",
   },
   {
     path: "/work/who-i-am",

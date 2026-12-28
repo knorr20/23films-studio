@@ -479,7 +479,7 @@ export const projects: Project[] = [
   {
     slug: "roses-and-lilies",
     title: "Roses and Lilies",
-    subtitle: "Narrative · Film Teaser",
+    subtitle: "Original, Short Film",
     cardMeta: "",
     category: "narrative",
     vimeoId: "1258265555",
@@ -488,9 +488,9 @@ export const projects: Project[] = [
     preservePoster: true,
     featured: false,
     description:
-      "A table set for two. White lilies between the plates. A record spinning in black and white. Jason Pierce plays Josh in this teaser produced by 23 Films Studio.",
+      "A psychological drama about grief and the refusal to let go. Intimate and unsettling, it is carried by its performances and its light.\n\nAn original film by 23\u00a0Films, shot in Los\u00a0Angeles.",
     seoDescription:
-      "Roses and Lilies is a narrative film produced by 23 Films Studio. Watch the 58-second teaser featuring Jason Pierce as Josh.",
+      "Watch the 58-second teaser for Roses and Lilies, an original short film by 23 Films about grief and the refusal to let go. Shot in Los Angeles.",
     stills: [
       "/work/roses-and-lilies/still01.webp",
       "/work/roses-and-lilies/still02.webp",
