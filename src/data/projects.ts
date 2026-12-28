@@ -475,6 +475,29 @@ export const projects: Project[] = [
     stillsFit: "contain",
   },
   {
+    slug: "roses-and-lilies",
+    title: "Roses and Lilies",
+    subtitle: "Narrative · Film Teaser",
+    cardMeta: "",
+    category: "narrative",
+    vimeoId: "1258265555",
+    vimeoHash: "3584923d1c",
+    thumbnail: "/work/roses-and-lilies/cover.jpg",
+    featured: false,
+    description:
+      "A table set for two. White lilies between the plates. A record spinning in black and white. Jason Pierce plays Josh in this teaser produced by 23 Films Studio.",
+    seoDescription:
+      "Roses and Lilies is a narrative film produced by 23 Films Studio. Watch the 58-second teaser featuring Jason Pierce as Josh.",
+    stills: [
+      "/work/roses-and-lilies/still01.jpg",
+      "/work/roses-and-lilies/still02.jpg",
+      "/work/roses-and-lilies/still03.jpg",
+      "/work/roses-and-lilies/still04.jpg",
+    ],
+    stillsFit: "contain",
+    stillsLayout: "grid",
+  },
+  {
     slug: "who-i-am",
     title: "Who Am I?",
     category: "narrative",

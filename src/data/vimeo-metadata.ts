@@ -149,6 +149,13 @@ export const vimeoPublications: Record<string, VimeoPublication> = {
     durationSeconds: 45,
     duration: "PT45S",
   },
+  // Vimeo shows the upload time to the minute, with no time zone.
+  "roses-and-lilies": {
+    vimeoId: "1258265555",
+    uploadDate: "2026-12-27T22:40",
+    durationSeconds: 58,
+    duration: "PT58S",
+  },
   "who-i-am": {
     vimeoId: "1202299048",
     uploadDate: "2026-06-17T18:08:48",

@@ -138,6 +138,12 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
       "Aerial footage and motion graphics show how Mardi Holding’s developments fit together in City of Tomorrow, a real estate brand film by 23 Films.",
   },
   {
+    path: "/work/roses-and-lilies",
+    title: "Roses and Lilies | Film Teaser | 23 Films",
+    description:
+      "Watch the teaser for Roses and Lilies, a narrative film produced by 23 Films Studio featuring Jason Pierce as Josh. See four stills from the film.",
+  },
+  {
     path: "/work/who-i-am",
     title: "Who Am I? | Narrative Film | 23 Films",
     description:

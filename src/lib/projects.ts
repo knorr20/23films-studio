@@ -16,6 +16,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
 const openingOrder = [
   "lucent-ziaire-williams",
   "lamborghini-aventador",
+  "roses-and-lilies",
   "morten-artbat-hollow",
   "soda-please",
   "lucent-out-to-sea",
