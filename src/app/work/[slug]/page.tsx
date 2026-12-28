@@ -93,14 +93,20 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             {project.subtitle && project.client && (
               <p className="mt-4 text-lg text-text-muted">{project.subtitle}</p>
             )}
-            <p className="text-display mt-8 max-w-xl text-sm leading-relaxed tracking-[0.08em] text-text-muted">
-              {project.description}
-            </p>
+            {project.description.split("\n\n").map((paragraph, index, paragraphs) => (
+              <p
+                key={index}
+                className={`text-display max-w-xl text-sm leading-relaxed tracking-[0.08em] text-text-muted ${index === 0 ? "mt-8" : "mt-4"} ${paragraphs.length > 1 ? "text-balance" : ""}`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
 
           {project.stills && project.stills.length > 0 && (
             <ProjectStills
               images={project.stills}
+              metadata={project.stillsMetadata}
               title={project.title}
               fit={project.stillsFit}
               layout={project.stillsLayout}

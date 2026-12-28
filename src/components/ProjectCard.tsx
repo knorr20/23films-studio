@@ -40,6 +40,8 @@ export function ProjectCard({ project, from, index }: {
             src={project.thumbnail}
             alt=""
             fill
+            unoptimized={project.preservePoster}
+            style={project.preservePoster ? { objectFit: "contain", backgroundColor: "#000" } : undefined}
             sizes="(max-width: 680px) 90vw, (min-width: 1790px) 806px, 45vw"
             loading={index < 2 ? "eager" : "lazy"}
             fetchPriority={index === 0 ? "high" : "auto"}

@@ -138,6 +138,12 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
       "Aerial footage and motion graphics show how Mardi Holding’s developments fit together in City of Tomorrow, a real estate brand film by 23 Films.",
   },
   {
+    path: "/work/roses-and-lilies",
+    title: "Roses and Lilies | Short Film Teaser | 23 Films",
+    description:
+      "Watch the teaser for Roses and Lilies, an original short film by 23 Films. Shot in Los Angeles, this psychological drama explores grief and the refusal to let go.",
+  },
+  {
     path: "/work/who-i-am",
     title: "Who Am I? | Narrative Film | 23 Films",
     description:

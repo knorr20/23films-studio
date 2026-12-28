@@ -1,7 +1,9 @@
 import Image from "next/image";
+import type { Project } from "@/data/projects";
 
 interface ProjectStillsProps {
   images: string[];
+  metadata?: Project["stillsMetadata"];
   title: string;
   fit?: "cover" | "contain";
   layout?: "stack" | "grid";
@@ -9,6 +11,7 @@ interface ProjectStillsProps {
 
 export function ProjectStills({
   images,
+  metadata,
   title,
   fit = "cover",
   layout = "stack",
@@ -33,9 +36,9 @@ export function ProjectStills({
           <figure key={`${src}-${index}`} className="w-full bg-bg">
             <Image
               src={src}
-              alt={`${title}, frame ${index + 1}`}
-              width={1920}
-              height={1080}
+              alt={metadata?.alt[index] ?? `${title}, frame ${index + 1}`}
+              width={metadata?.width ?? 1920}
+              height={metadata?.height ?? 1080}
               className="h-auto w-full"
               sizes={sizes}
               priority={index === 0}
