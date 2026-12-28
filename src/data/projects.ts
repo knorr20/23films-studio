@@ -33,7 +33,12 @@ export interface Project {
   featured: boolean;
   description: string;
   stills?: string[];
-  stillsMetadata?: { width: number; height: number; alt: string[] };
+  stillsMetadata?: {
+    width: number;
+    height: number;
+    alt: string[];
+    avifWidths?: number[];
+  };
   stillsFit?: "cover" | "contain";
   stillsLayout?: "stack" | "grid";
   wide?: boolean;
@@ -504,6 +509,7 @@ export const projects: Project[] = [
     stillsMetadata: {
       width: 1891,
       height: 2363,
+      avifWidths: [1080, 1440, 1891],
       alt: [
         "A woman takes a phone call while watering plants in the garden.",
         "Josh on the phone at home, with letters and prescription bottles in a drawer.",
