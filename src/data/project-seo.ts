@@ -105,7 +105,7 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
     path: "/work/soda-please",
     title: "Soda Please | Short Film Teaser | 23 Films",
     description:
-      "Watch the 89-second teaser for Soda Please and explore four stills from the original short film. Produced by 23 Films from concept through post.",
+      "Watch the 89-second teaser for Soda Please, an original short film by 23 Films. Explore a week in the life of a couple through 13 triptychs.",
   },
   {
     path: "/work/muscle-intelligence",

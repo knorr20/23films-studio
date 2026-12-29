@@ -33,7 +33,7 @@ export const pageLastModified: Record<string, string> = {
   "/work/lucent-frame-by-frame": "2026-06-18T16:26:44-07:00",
   "/work/growerev": "2026-06-18T17:19:38-07:00",
   "/work/antischool-speak-up": "2026-06-18T18:58:34-07:00",
-  "/work/soda-please": "2026-06-18T13:04:35-07:00",
+  "/work/soda-please": "2026-12-28",
   "/work/muscle-intelligence": "2026-06-18T19:30:30-07:00",
   "/work/new-video-for-upholstery-inc": "2026-06-18T19:44:51-07:00",
   "/work/aston-martin-vantage-v12": "2026-06-18T14:17:37-07:00",
