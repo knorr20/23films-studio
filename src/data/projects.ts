@@ -39,6 +39,7 @@ export interface Project {
     alt: string[];
     avifWidths?: number[];
   };
+  gallery?: { heading?: string; eyebrow?: string; kind: "teaser" | "video"; ratio: number };
   stillsFit?: "cover" | "contain";
   stillsLayout?: "stack" | "grid";
   wide?: boolean;
@@ -230,19 +231,52 @@ export const projects: Project[] = [
     vimeoId: "1126297949",
     thumbnail: "/work/artbat-braev-humans/vimeo-poster.jpg",
     featured: false,
+    gallery: { heading: "Humans", eyebrow: "ARTBAT feat. Braev", kind: "video", ratio: 16 / 9 },
+    seoDescription: "The official music video for Humans by ARTBAT feat. Braev, produced by 23 Films. A child photographs blindfolded strangers across New York.",
     description:
-      "OFFICIAL MUSIC VIDEO. FULL PRODUCTION BY 23 FILMS, FROM CONCEPT TO POST.",
+      "A child in a red beanie photographs blindfolded strangers on the streets of New York. One by one, they look at their portraits.\n\nOfficial music video by 23\u00a0Films, from concept to final cut.",
     stills: [
-      "/work/artbat-braev-humans/still01.png",
-      "/work/artbat-braev-humans/still02.png",
-      "/work/artbat-braev-humans/still03.png",
-      "/work/artbat-braev-humans/still04.png",
-      "/work/artbat-braev-humans/still05.png",
-      "/work/artbat-braev-humans/still06.png",
-      "/work/artbat-braev-humans/still07.png",
-      "/work/artbat-braev-humans/still08.png",
-      "/work/artbat-braev-humans/still09.png",
+      "/work/artbat-braev-humans/still01.webp",
+      "/work/artbat-braev-humans/still02.webp",
+      "/work/artbat-braev-humans/still03.webp",
+      "/work/artbat-braev-humans/still04.webp",
+      "/work/artbat-braev-humans/still05.webp",
+      "/work/artbat-braev-humans/still06.webp",
+      "/work/artbat-braev-humans/still07.webp",
+      "/work/artbat-braev-humans/still08.webp",
+      "/work/artbat-braev-humans/still09.webp",
+      "/work/artbat-braev-humans/still10.webp",
+      "/work/artbat-braev-humans/still11.webp",
+      "/work/artbat-braev-humans/still12.webp",
+      "/work/artbat-braev-humans/still13.webp",
+      "/work/artbat-braev-humans/still14.webp",
+      "/work/artbat-braev-humans/still15.webp",
+      "/work/artbat-braev-humans/still16.webp",
     ],
+    stillsMetadata: {
+      width: 1891,
+      height: 2363,
+      avifWidths: [1080, 1440, 1891],
+      alt: [
+        "A child in a red beanie looks across the Brooklyn Bridge, the Humans title over Manhattan, and an instant camera.",
+        "A child raises an instant camera under the lights of Times Square.",
+        "Three people in blue blindfolds on a city street and in a subway station.",
+        "A man at a fence, the child taking his portrait and the man looking down at the print.",
+        "The child approaches a man in a blue blindfold on a brownstone stoop.",
+        "Two friends examine an instant photograph together against a brick wall.",
+        "A skateboarder rolls down the street and sits on the steps.",
+        "The child hands over a print and two firefighters look at photographs outside the station.",
+        "A blindfolded artist paints a wall as cars pass the mural.",
+        "The child walks toward the mural and the artist looks at an instant print.",
+        "The child photographs a guitarist wearing a blue blindfold in the park.",
+        "The guitarist sets his instrument aside and smiles at the photograph.",
+        "A woman on a fire escape looks at the portrait taken by the child below.",
+        "A couple studies a map in blindfolds, a city park in autumn and the couple laughing over a print.",
+        "A smiling man, the Howard Street sign and two friends sharing a photograph.",
+        "A woman in a subway station and two men on the street look up without their blindfolds.",
+      ],
+    },
+    stillsLayout: "grid",
     stillsFit: "contain",
   },
   {
@@ -485,6 +519,7 @@ export const projects: Project[] = [
     slug: "roses-and-lilies",
     title: "Roses and Lilies",
     subtitle: "Original, Short Film",
+    gallery: { kind: "teaser", ratio: 1400 / 622 },
     cardMeta: "",
     category: "narrative",
     vimeoId: "1258265555",

@@ -145,14 +145,14 @@
   display: block;
   width: 100%;
   position: relative;
-  aspect-ratio: 1891/2363;
+  aspect-ratio: var(--still-ratio);
   background: #101010;
   cursor: zoom-in;
   touch-action: pan-y pinch-zoom;
   overflow: hidden;
 }
 .photo img {
-  aspect-ratio: 1891/2363;
+  aspect-ratio: var(--still-ratio);
   object-fit: contain;
 }
 .photo:after,
@@ -323,8 +323,8 @@ body:has(.viewer[open]) {
   min-height: 44px;
 }
 .screen {
-  width: min(100%, calc((100dvh - 136px) * 1400 / 622));
-  aspect-ratio: 1400/622;
+  width: min(100%, calc((100dvh - 136px) * var(--player-ratio)));
+  aspect-ratio: var(--player-ratio);
   display: block;
   color-scheme: normal;
   background: #000;
@@ -487,7 +487,7 @@ body:has(.viewer[open]) {
     position: relative;
     isolation: isolate;
     background: #000;
-    aspect-ratio: 2.25;
+    aspect-ratio: var(--player-ratio);
     width: 100%;
     overflow: hidden;
     margin-top: clamp(24px, 3.3svh, 48px);
@@ -495,6 +495,12 @@ body:has(.viewer[open]) {
   .poster img {
     object-fit: contain;
     z-index: -1;
+  }
+  .page[data-kind="video"] .poster::before {
+    content: "";
+    position: absolute;
+    inset: 48% 0 0;
+    background: linear-gradient(transparent, rgb(0 0 0 / 65%));
   }
   .posterAction {
     position: absolute;
@@ -516,6 +522,9 @@ body:has(.viewer[open]) {
     gap: 6%;
     padding-block: clamp(36px, 6svh, 86px) clamp(26px, 4svh, 64px);
     min-height: calc(100svh - var(--head) - var(--nav) - 40vw - 3.3svh);
+  }
+  .page[data-kind="video"] .film {
+    min-height: calc(100svh - var(--head) - var(--nav) - 51vw - 3.3svh);
   }
   .copy {
     padding-bottom: 3.4rem;
@@ -543,13 +552,13 @@ body:has(.viewer[open]) {
   }
 }
 @media (max-height: 520px) {
-  .viewer[data-mode="teaser"] .stage {
+  .viewer[data-mode="player"] .stage {
     padding: 0;
   }
-  .viewer[data-mode="teaser"] .screen {
-    width: min(100%, calc(100dvh * 1400 / 622));
+  .viewer[data-mode="player"] .screen {
+    width: min(100%, calc(100dvh * var(--player-ratio)));
   }
-  .viewer[data-mode="teaser"] .close {
+  .viewer[data-mode="player"] .close {
     background: #0a0a0ab0;
     top: 0;
     right: 0;

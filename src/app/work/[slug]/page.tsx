@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { RosesAndLilies } from "./RosesAndLilies";
+import { ProjectGallery } from "./ProjectGallery";
 import ProjectReturn from "@/components/ProjectReturn";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { VimeoPlayer } from "@/components/VimeoPlayer";
 import { ProjectStills } from "@/components/ProjectStills";
 import { PROJECT_CATEGORY_LABELS } from "@/data/projects";
+import { getVimeoPublication } from "@/data/vimeo-metadata";
 import { getProjectSeoByPath } from "@/data/project-seo";
 import { siteConfig } from "@/data/site";
 import {
@@ -66,12 +67,16 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
     />
   );
 
-  if (slug === "roses-and-lilies" && project.stills?.length && project.stillsMetadata) {
+  const publication = getVimeoPublication(slug);
+  if (project.gallery && publication && project.stills?.length && project.stillsMetadata) {
     return (
       <>
         {schema}
-        <RosesAndLilies
+        <ProjectGallery
+          key={project.slug}
           project={project}
+          gallery={project.gallery}
+          seconds={publication.durationSeconds}
           images={project.stills}
           metadata={project.stillsMetadata}
           prev={prev && { slug: prev.slug, title: prev.title }}

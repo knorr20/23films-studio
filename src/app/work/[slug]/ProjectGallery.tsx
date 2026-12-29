@@ -6,11 +6,20 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, LayoutGrid, Play, X } from "lucide-react";
 import ProjectReturn from "@/components/ProjectReturn";
 import type { Project } from "@/data/projects";
-import s from "./roses.module.css";
+import s from "./gallery.module.css";
 
 type Adjacent = Pick<Project, "title" | "slug"> | null;
+const shortName = (item: NonNullable<Adjacent>) => item.title.match(/"([^"]+)"$/)?.[1] ?? item.title;
 type Metadata = NonNullable<Project["stillsMetadata"]>;
-type Props = { project: Project; images: string[]; metadata: Metadata; prev: Adjacent; next: Adjacent };
+type Props = {
+  gallery: NonNullable<Project["gallery"]>;
+  seconds: number;
+  project: Project;
+  images: string[];
+  metadata: Metadata;
+  prev: Adjacent;
+  next: Adjacent;
+};
 const sizes =
   "(min-width: 1580px) 414px, (min-width: 1101px) 29vw, (min-width: 1000px) and (orientation: landscape) 29vw, (min-width: 720px) 47vw, (min-width: 496px) 444px, 89vw";
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -119,25 +128,29 @@ function useSwipe(move: (dir: number) => void) {
   };
 }
 
-function TeaserLabel() {
+function WatchLabel({ kind, duration }: { kind: string; duration: string }) {
   return (
     <>
       <span className={s.disc}>
         <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden />
       </span>
       <span>
-        <span className={s.verb}>Watch </span>teaser
+        <span className={s.verb}>Watch </span>
+        {kind}
       </span>
       <span className={s.dash} />
-      <span className={s.duration}>00:58</span>
+      <span className={s.duration}>{duration}</span>
     </>
   );
 }
 
-export function RosesAndLilies({ project, images, metadata, prev, next }: Props) {
+export function ProjectGallery({ gallery, seconds, project, images, metadata, prev, next }: Props) {
+  const { kind, ratio } = gallery;
+  const duration = pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
+  const watchLabel = "Watch " + kind + ", " + seconds + " seconds";
   const [columns, setColumns] = useState(2);
   const [index, setIndex] = useState(0);
-  const [mode, setMode] = useState<"stills" | "teaser" | null>(null);
+  const [mode, setMode] = useState<"stills" | "player" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const photos = useRef<HTMLDivElement>(null);
   const first = index - (index % columns);
@@ -158,7 +171,8 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
     (dir: number) => {
       setIndex((current) => {
         const stride = mode === "stills" ? 1 : columns;
-        return (current - (current % stride) + dir * stride + images.length) % images.length;
+        const pages = Math.ceil(images.length / stride);
+        return ((Math.floor(current / stride) + dir + pages) % pages) * stride;
       });
     },
     [columns, images.length, mode],
@@ -166,7 +180,7 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
   const swipe = useSwipe(move);
   useEffect(() => {
     function arrows(e: KeyboardEvent) {
-      if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || mode === "teaser") return;
+      if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || mode === "player") return;
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       if (document.querySelector('header[data-open="true"]')) return;
       e.preventDefault();
@@ -183,37 +197,41 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
     return () => document.removeEventListener("keydown", arrows);
   }, [mode, move]);
 
-  const openTeaser = () => {
+  const openPlayer = () => {
     dialog.current?.showModal();
-    setMode("teaser");
+    setMode("player");
   };
 
   return (
-    <article className={s.page}>
-      <button
-        className={s.poster}
-        aria-label="Watch teaser, 58 seconds"
-        aria-haspopup="dialog"
-        onClick={openTeaser}
-      >
+    <article
+      className={s.page}
+      data-kind={kind}
+      style={
+        {
+          "--player-ratio": ratio,
+          "--still-ratio": metadata.width / metadata.height,
+        } as React.CSSProperties
+      }
+    >
+      <button className={s.poster} aria-label={watchLabel} aria-haspopup="dialog" onClick={openPlayer}>
         <Image src={project.thumbnail} unoptimized alt={project.title} fill />
         <span className={s.posterAction}>
-          <TeaserLabel />
+          <WatchLabel kind={kind} duration={duration} />
         </span>
       </button>
       <div className={s.film}>
         <div className={s.copy}>
-          <p className={s.eyebrow}>{project.subtitle}</p>
-          <h1>{project.title}</h1>
+          <p className={s.eyebrow}>{gallery.eyebrow ?? project.subtitle}</p>
+          <h1>{gallery.heading ?? project.title}</h1>
           <p className={s.synopsis}>{description}</p>
           <p className={s.credit}>{credit.replace(", ", ",\n")}</p>
           <button
             className={s.watch}
-            aria-label="Watch teaser, 58 seconds"
+            aria-label={watchLabel}
             aria-haspopup="dialog"
-            onClick={openTeaser}
+            onClick={openPlayer}
           >
-            <TeaserLabel />
+            <WatchLabel kind={kind} duration={duration} />
           </button>
         </div>
         <section className={s.gallery} aria-label="Film stills" aria-roledescription="carousel">
@@ -245,7 +263,7 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
         {prev ? (
           <Link href={"/work/" + prev.slug} aria-label={"Previous project, " + prev.title}>
             <ChevronLeft aria-hidden />
-            <span>{prev.title}</span>
+            <span>{shortName(prev)}</span>
           </Link>
         ) : (
           <span />
@@ -262,7 +280,7 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
         </Suspense>
         {next ? (
           <Link href={"/work/" + next.slug} aria-label={"Next project, " + next.title}>
-            <span>{next.title}</span>
+            <span>{shortName(next)}</span>
             <ChevronRight aria-hidden />
           </Link>
         ) : (
@@ -273,7 +291,7 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
         ref={dialog}
         className={s.viewer}
         data-mode={mode}
-        aria-label={mode === "teaser" ? project.title + " teaser" : "Film stills"}
+        aria-label={mode === "player" ? project.title + " " + kind : "Film stills"}
         onClose={() => {
           if (mode === "stills")
             photos.current?.querySelectorAll("button")[index]?.focus({ preventScroll: true });
@@ -283,7 +301,7 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
         <div className={s.stage}>
           <button
             className={s.close}
-            aria-label={mode === "teaser" ? "Close teaser" : "Close viewer"}
+            aria-label={mode === "player" ? "Close " + kind : "Close viewer"}
             onClick={() => dialog.current?.close()}
           >
             <X aria-hidden />
@@ -296,12 +314,12 @@ export function RosesAndLilies({ project, images, metadata, prev, next }: Props)
               <Pager current={index} total={images.length} step={1} move={move} />
             </>
           )}
-          {mode === "teaser" && (
+          {mode === "player" && (
             <>
               <iframe
                 className={s.screen}
                 src={player.href}
-                title={project.title + " — Teaser"}
+                title={kind === "teaser" ? project.title + " — Teaser" : project.title}
                 allow="autoplay; fullscreen; picture-in-picture"
                 allowFullScreen
                 referrerPolicy="strict-origin-when-cross-origin"
