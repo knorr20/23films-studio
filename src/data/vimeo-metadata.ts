@@ -71,6 +71,12 @@ export const vimeoPublications: Record<string, VimeoPublication> = {
     durationSeconds: 304,
     duration: "PT5M4S",
   },
+  "lucent-darkroom": {
+    vimeoId: "1258645172",
+    uploadDate: "2026-12-29T17:35:22",
+    durationSeconds: 63,
+    duration: "PT1M3S",
+  },
   "artbat-braev-humans": {
     vimeoId: "1126297949",
     uploadDate: "2024-11-15T07:00:07-08:00",

@@ -60,6 +60,12 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
       "Watch Hollow, the official music video for MORTEN & ARTBAT featuring Bonn, produced by 23 Films with cinematography by Denys Kurta.",
   },
   {
+    path: "/work/lucent-darkroom",
+    title: "Darkroom | LUCENT Fashion Film | 23 Films",
+    description:
+      "Watch Darkroom, a fashion film for LUCENT by 23 Films. Browse 12 stills, including red-lit portraits and black-and-white close-ups.",
+  },
+  {
     path: "/work/artbat-braev-humans",
     title: "Humans | ARTBAT feat. Braev | 23 Films",
     description:

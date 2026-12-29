@@ -18,6 +18,7 @@ const openingOrder = [
   "lamborghini-aventador",
   "roses-and-lilies",
   "morten-artbat-hollow",
+  "lucent-darkroom",
   "soda-please",
   "lucent-out-to-sea",
   "sandy-aouad-beauty-of-poverty",
