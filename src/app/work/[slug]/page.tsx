@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { GalleryStyles } from "./GalleryStyles";
 import { ProjectGallery } from "./ProjectGallery";
 import ProjectReturn from "@/components/ProjectReturn";
 import type { Metadata } from "next";
@@ -72,6 +73,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
     return (
       <>
         {schema}
+        <GalleryStyles />
         <ProjectGallery
           key={project.slug}
           project={project}

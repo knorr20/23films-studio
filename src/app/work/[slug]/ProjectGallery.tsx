@@ -6,7 +6,6 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, LayoutGrid, Play, X } from "lucide-react";
 import ProjectReturn from "@/components/ProjectReturn";
 import type { Project } from "@/data/projects";
-import s from "./gallery.module.css";
 
 type Adjacent = Pick<Project, "title" | "slug"> | null;
 const shortName = (item: NonNullable<Adjacent>) => item.title.match(/"([^"]+)"$/)?.[1] ?? item.title;
@@ -76,16 +75,16 @@ function Pager({
 }) {
   const label = step === 1 ? "still" : "stills";
   return (
-    <div className={s.paging}>
+    <div className="film-gallery__paging">
       <button aria-label={"Previous " + label} onClick={() => move(-1)}>
         <ChevronLeft aria-hidden />
       </button>
-      <span className={s.counter} aria-live="polite" aria-atomic="true">
+      <span className="film-gallery__counter" aria-live="polite" aria-atomic="true">
         <span>
           {pad(current + 1)}
-          {step === 2 && current + 1 < total && <span className={s.second}>–{pad(current + 2)}</span>}
+          {step === 2 && current + 1 < total && <span className="film-gallery__second">–{pad(current + 2)}</span>}
         </span>
-        <span className={s.slash}>/</span>
+        <span className="film-gallery__slash">/</span>
         {pad(total)}
       </span>
       <button aria-label={"Next " + label} onClick={() => move(1)}>
@@ -132,15 +131,15 @@ function useSwipe(move: (dir: number) => void) {
 function WatchLabel({ kind, duration }: { kind: string; duration: string }) {
   return (
     <>
-      <span className={s.disc}>
+      <span className="film-gallery__disc">
         <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden />
       </span>
       <span>
-        <span className={s.verb}>Watch </span>
+        <span className="film-gallery__verb">Watch </span>
         {kind}
       </span>
-      <span className={s.dash} />
-      <span className={s.duration}>{duration}</span>
+      <span className="film-gallery__dash" />
+      <span className="film-gallery__duration">{duration}</span>
     </>
   );
 }
@@ -206,7 +205,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
 
   return (
     <article
-      className={s.page}
+      className="film-gallery__page"
       data-project={project.slug}
       data-kind={kind}
       data-layout={gallery.layout}
@@ -218,21 +217,21 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
       }
     >
       {!spreads && (
-        <button className={s.poster} aria-label={watchLabel} aria-haspopup="dialog" onClick={openPlayer}>
+        <button className="film-gallery__poster" aria-label={watchLabel} aria-haspopup="dialog" onClick={openPlayer}>
           <Image src={project.thumbnail} unoptimized alt={project.title} fill />
-          <span className={s.posterAction}>
+          <span className="film-gallery__poster-action">
             <WatchLabel kind={kind} duration={duration} />
           </span>
         </button>
       )}
-      <div className={s.film}>
-        <div className={s.copy}>
-          <p className={s.eyebrow}>{gallery.eyebrow ?? project.subtitle}</p>
+      <div className="film-gallery__film">
+        <div className="film-gallery__copy">
+          <p className="film-gallery__eyebrow">{gallery.eyebrow ?? project.subtitle}</p>
           <h1>{gallery.heading ?? project.title}</h1>
-          <p className={s.synopsis}>{description}</p>
-          <p className={s.credit}>{credit.replace(", ", ",\n")}</p>
+          <p className="film-gallery__synopsis">{description}</p>
+          <p className="film-gallery__credit">{credit.replace(", ", ",\n")}</p>
           <button
-            className={s.watch}
+            className="film-gallery__watch"
             aria-label={watchLabel}
             aria-haspopup="dialog"
             onClick={openPlayer}
@@ -240,11 +239,11 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
             <WatchLabel kind={kind} duration={duration} />
           </button>
         </div>
-        <section className={s.gallery} aria-label="Film stills" aria-roledescription="carousel">
-          <div className={s.photos} data-solo={columns === 2 && first === images.length - 1} ref={photos} {...swipe}>
+        <section className="film-gallery__gallery" aria-label="Film stills" aria-roledescription="carousel">
+          <div className="film-gallery__photos" data-solo={columns === 2 && first === images.length - 1} ref={photos} {...swipe}>
             {images.map((src, i) => (
               <button
-                className={s.photo}
+                className="film-gallery__photo"
                 key={src}
                 hidden={i < first || i >= first + columns}
                 aria-label={"Enlarge still " + (i + 1) + " of " + images.length}
@@ -259,13 +258,13 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
               </button>
             ))}
           </div>
-          <div className={s.controls}>
+          <div className="film-gallery__controls">
             <h2>Film stills</h2>
             <Pager current={first} total={images.length} step={columns} move={move} />
           </div>
         </section>
       </div>
-      <nav className={s.projects} aria-label="Project navigation">
+      <nav className="film-gallery__projects" aria-label="Project navigation">
         {prev ? (
           <Link href={"/work/" + prev.slug} aria-label={"Previous project, " + prev.title}>
             <ChevronLeft aria-hidden />
@@ -276,13 +275,13 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
         )}
         <Suspense
           fallback={
-            <Link className={s.all} href={"/work#card-" + project.slug} aria-label="All work">
+            <Link className="film-gallery__all" href={"/work#card-" + project.slug} aria-label="All work">
               <LayoutGrid size={14} fill="currentColor" strokeWidth={0} aria-hidden />
               <span>All work</span>
             </Link>
           }
         >
-          <ProjectReturn slug={project.slug} gridClass={s.all} />
+          <ProjectReturn slug={project.slug} gridClass="film-gallery__all" />
         </Suspense>
         {next ? (
           <Link href={"/work/" + next.slug} aria-label={"Next project, " + next.title}>
@@ -295,7 +294,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
       </nav>
       <dialog
         ref={dialog}
-        className={s.viewer}
+        className="film-gallery__viewer"
         data-mode={mode}
         aria-label={mode === "player" ? project.title + " " + kind : "Film stills"}
         onClose={() => {
@@ -304,9 +303,9 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
           setMode(null);
         }}
       >
-        <div className={s.stage}>
+        <div className="film-gallery__stage">
           <button
-            className={s.close}
+            className="film-gallery__close"
             aria-label={mode === "player" ? "Close " + kind : "Close viewer"}
             onClick={() => dialog.current?.close()}
           >
@@ -314,7 +313,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
           </button>
           {mode === "stills" && (
             <>
-              <div className={s.frame} {...swipe}>
+              <div className="film-gallery__frame" {...swipe}>
                 <Still key={index} src={images[index]} index={index} metadata={metadata} large />
               </div>
               <Pager current={index} total={images.length} step={1} move={move} />
@@ -323,7 +322,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
           {mode === "player" && (
             <>
               <iframe
-                className={s.screen}
+                className="film-gallery__screen"
                 src={player.href}
                 title={kind === "teaser" ? project.title + " — Teaser" : project.title}
                 allow="autoplay; fullscreen; picture-in-picture"
@@ -331,7 +330,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
                 referrerPolicy="strict-origin-when-cross-origin"
               />
               <a
-                className={s.vimeo}
+                className="film-gallery__vimeo"
                 href={"https://vimeo.com/" + project.vimeoId}
                 target="_blank"
                 rel="noopener noreferrer"
