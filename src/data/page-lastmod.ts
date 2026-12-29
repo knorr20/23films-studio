@@ -22,7 +22,7 @@ export const pageLastModified: Record<string, string> = {
   "/work/lucent-ziaire-williams": "2026-12-21T21:59:01-08:00",
   "/work/estate-in-palma-de-mallorca-spain": "2026-06-18T12:40:37-07:00",
   "/work/new-video-for-nuvola-capitanio": "2026-06-18T12:52:26-07:00",
-  "/work/lucent-out-to-sea": "2026-06-19T15:11:45-07:00",
+  "/work/lucent-out-to-sea": "2026-12-28",
   "/work/ben-pakulski": "2026-06-19T17:59:59-07:00",
   "/work/sam-asghari-forge": "2026-06-18T17:02:37-07:00",
   "/work/morten-artbat-hollow": "2026-12-28",
