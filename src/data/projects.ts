@@ -35,11 +35,12 @@ export interface Project {
   stills?: string[];
   stillsMetadata?: {
     width: number;
+    widthByIndex?: Record<number, number>;
     height: number;
     alt: string[];
     avifWidths?: number[];
   };
-  gallery?: { heading?: string; eyebrow?: string; kind: "teaser" | "video"; ratio: number };
+  gallery?: { heading?: string; eyebrow?: string; kind: "teaser" | "video"; ratio: number; layout?: "spreads" };
   stillsFit?: "cover" | "contain";
   stillsLayout?: "stack" | "grid";
   wide?: boolean;
@@ -211,16 +212,55 @@ export const projects: Project[] = [
     vimeoId: "1126298417",
     thumbnail: "/work/morten-artbat-hollow/card-thumb.png",
     featured: false,
+    gallery: { heading: "Hollow", eyebrow: "MORTEN & ARTBAT feat. Bonn", kind: "video", ratio: 16 / 9, layout: "spreads" },
+    seoDescription: "Watch Hollow, the official music video for MORTEN & ARTBAT featuring Bonn, produced by 23 Films with cinematography by Denys Kurta.",
     description:
-      "OFFICIAL MUSIC VIDEO. FULL PRODUCTION BY 23 FILMS, FROM CONCEPT TO POST.",
+      "A couple takes a shopping cart from the aisles of a bookstore to the open desert. At night, it rolls through the city empty.\n\nOfficial music video by 23\u00a0Films, from concept to final cut.",
     stills: [
-      "/work/morten-artbat-hollow/hollowthumb1.png",
-      "/work/morten-artbat-hollow/hollowthumb2.png",
-      "/work/morten-artbat-hollow/hollowthumb3.png",
-      "/work/morten-artbat-hollow/hollowthumb4.png",
-      "/work/morten-artbat-hollow/hollowthumb5.png",
-      "/work/morten-artbat-hollow/hollowthumb6.png",
+      "/work/morten-artbat-hollow/still01.webp",
+      "/work/morten-artbat-hollow/still02.webp",
+      "/work/morten-artbat-hollow/still03.webp",
+      "/work/morten-artbat-hollow/still04.webp",
+      "/work/morten-artbat-hollow/still05.webp",
+      "/work/morten-artbat-hollow/still06.webp",
+      "/work/morten-artbat-hollow/still07.webp",
+      "/work/morten-artbat-hollow/still08.webp",
+      "/work/morten-artbat-hollow/still09.webp",
+      "/work/morten-artbat-hollow/still10.webp",
+      "/work/morten-artbat-hollow/still11.webp",
+      "/work/morten-artbat-hollow/still12.webp",
+      "/work/morten-artbat-hollow/still13.webp",
+      "/work/morten-artbat-hollow/still14.webp",
+      "/work/morten-artbat-hollow/still15.webp",
+      "/work/morten-artbat-hollow/still16.webp",
+      "/work/morten-artbat-hollow/still17.webp",
     ],
+    stillsMetadata: {
+      width: 1891,
+      widthByIndex: { 5: 1890 },
+      height: 2363,
+      avifWidths: [1080, 1440, 1891],
+      alt: [
+        "A couple embraces under a pink sky, sunlight catching the woman’s hair.",
+        "A woman sits in a shopping cart as a man pushes her between tall shelves of books.",
+        "A man takes a shot on an outdoor basketball court as a woman films him from the cart.",
+        "In a pink hoodie, the woman raises her arms as the cart rolls past a subway train.",
+        "The couple plays in the sunlight against the downtown skyline.",
+        "Separate close-ups of the couple at dusk, framed by palm trees and storefront lights.",
+        "Light falls through a metal gate and a shopping cart wheel passes over the pavement.",
+        "A man pauses under a row of lights along a city street at night.",
+        "A woman stands by a shopping cart under a neon liquor store sign.",
+        "A shopping cart passes the illuminated Los Angeles Theatre marquee.",
+        "A man leans against a glowing window and looks down at the street.",
+        "An empty shopping cart on a city block at night and two figures beneath an overpass.",
+        "A figure runs up a curved parking ramp and past dark storefronts.",
+        "A potted plant between the couple, two figures running along the beach and a close-up by the sea.",
+        "The couple pushes the cart across an expanse of sand with mountains in the distance.",
+        "Sunlight falls across the couple as they embrace, walk side by side and touch fingertips.",
+        "A woman in a wide-brimmed floral hat speaks to a man at an outdoor stall.",
+      ],
+    },
+    stillsLayout: "grid",
     stillsFit: "contain",
   },
   {

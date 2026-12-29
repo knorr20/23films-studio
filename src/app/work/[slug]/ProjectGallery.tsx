@@ -36,7 +36,8 @@ function Still({
   large?: boolean;
 }) {
   const [fallback, setFallback] = useState(false);
-  const widths = metadata.avifWidths;
+  const nativeWidth = metadata.widthByIndex?.[index] ?? metadata.width;
+  const widths = metadata.avifWidths?.map((w) => Math.min(w, nativeWidth));
   return (
     <picture>
       {!fallback && widths?.length ? (
@@ -51,7 +52,7 @@ function Still({
       <Image
         unoptimized
         src={src}
-        width={metadata.width}
+        width={nativeWidth}
         height={metadata.height}
         alt={metadata.alt[index]}
         loading={large || index === 0 ? "eager" : "lazy"}
@@ -146,6 +147,7 @@ function WatchLabel({ kind, duration }: { kind: string; duration: string }) {
 
 export function ProjectGallery({ gallery, seconds, project, images, metadata, prev, next }: Props) {
   const { kind, ratio } = gallery;
+  const spreads = gallery.layout === "spreads";
   const duration = pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
   const watchLabel = "Watch " + kind + ", " + seconds + " seconds";
   const [columns, setColumns] = useState(2);
@@ -160,12 +162,12 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
   if (project.vimeoHash) player.searchParams.set("h", project.vimeoHash);
 
   useEffect(() => {
-    const media = matchMedia("(min-width: 1000px) and (orientation: landscape), (min-width: 1101px)");
+    const media = matchMedia(spreads ? "(min-width: 720px)" : "(min-width: 1000px) and (orientation: landscape), (min-width: 1101px)");
     const sync = () => setColumns(media.matches ? 2 : 1);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
-  }, []);
+  }, [spreads]);
 
   const move = useCallback(
     (dir: number) => {
@@ -206,6 +208,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
     <article
       className={s.page}
       data-kind={kind}
+      data-layout={gallery.layout}
       style={
         {
           "--player-ratio": ratio,
@@ -213,12 +216,14 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
         } as React.CSSProperties
       }
     >
-      <button className={s.poster} aria-label={watchLabel} aria-haspopup="dialog" onClick={openPlayer}>
-        <Image src={project.thumbnail} unoptimized alt={project.title} fill />
-        <span className={s.posterAction}>
-          <WatchLabel kind={kind} duration={duration} />
-        </span>
-      </button>
+      {!spreads && (
+        <button className={s.poster} aria-label={watchLabel} aria-haspopup="dialog" onClick={openPlayer}>
+          <Image src={project.thumbnail} unoptimized alt={project.title} fill />
+          <span className={s.posterAction}>
+            <WatchLabel kind={kind} duration={duration} />
+          </span>
+        </button>
+      )}
       <div className={s.film}>
         <div className={s.copy}>
           <p className={s.eyebrow}>{gallery.eyebrow ?? project.subtitle}</p>
@@ -235,7 +240,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
           </button>
         </div>
         <section className={s.gallery} aria-label="Film stills" aria-roledescription="carousel">
-          <div className={s.photos} ref={photos} {...swipe}>
+          <div className={s.photos} data-solo={columns === 2 && first === images.length - 1} ref={photos} {...swipe}>
             {images.map((src, i) => (
               <button
                 className={s.photo}
