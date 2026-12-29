@@ -27,7 +27,7 @@ export const pageLastModified: Record<string, string> = {
   "/work/sam-asghari-forge": "2026-06-18T17:02:37-07:00",
   "/work/morten-artbat-hollow": "2026-12-28",
   "/work/artbat-braev-humans": "2026-12-28",
-  "/work/morten-artbat-culture": "2026-06-18T17:02:37-07:00",
+  "/work/morten-artbat-culture": "2026-12-28",
   "/work/porsche-gt3": "2026-06-19T15:11:45-07:00",
   "/work/lucent-show-up": "2026-06-18T16:26:44-07:00",
   "/work/lucent-frame-by-frame": "2026-06-18T16:26:44-07:00",
