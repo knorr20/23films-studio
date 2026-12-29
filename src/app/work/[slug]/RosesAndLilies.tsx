@@ -1,0 +1,323 @@
+"use client";
+
+import { Suspense, useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, LayoutGrid, Play, X } from "lucide-react";
+import ProjectReturn from "@/components/ProjectReturn";
+import type { Project } from "@/data/projects";
+import s from "./roses.module.css";
+
+type Adjacent = Pick<Project, "title" | "slug"> | null;
+type Metadata = NonNullable<Project["stillsMetadata"]>;
+type Props = { project: Project; images: string[]; metadata: Metadata; prev: Adjacent; next: Adjacent };
+const sizes =
+  "(min-width: 1580px) 414px, (min-width: 1101px) 29vw, (min-width: 1000px) and (orientation: landscape) 29vw, (min-width: 720px) 47vw, (min-width: 496px) 444px, 89vw";
+const pad = (n: number) => String(n).padStart(2, "0");
+
+function Still({
+  src,
+  metadata,
+  index,
+  large = false,
+}: {
+  src: string;
+  metadata: Metadata;
+  index: number;
+  large?: boolean;
+}) {
+  const [fallback, setFallback] = useState(false);
+  const widths = metadata.avifWidths;
+  return (
+    <picture>
+      {!fallback && widths?.length ? (
+        <source
+          type="image/avif"
+          sizes={large ? undefined : sizes}
+          srcSet={(large ? widths.slice(-1) : widths)
+            .map((w) => src.replace(/\.webp$/, "-" + w + ".avif") + (large ? "" : " " + w + "w"))
+            .join(", ")}
+        />
+      ) : null}
+      <Image
+        unoptimized
+        src={src}
+        width={metadata.width}
+        height={metadata.height}
+        alt={metadata.alt[index]}
+        loading={large || index === 0 ? "eager" : "lazy"}
+        decoding="async"
+        onError={() => setFallback(true)}
+      />
+    </picture>
+  );
+}
+
+function Pager({
+  current,
+  total,
+  step,
+  move,
+}: {
+  current: number;
+  total: number;
+  step: number;
+  move: (dir: number) => void;
+}) {
+  const label = step === 1 ? "still" : "stills";
+  return (
+    <div className={s.paging}>
+      <button aria-label={"Previous " + label} onClick={() => move(-1)}>
+        <ChevronLeft aria-hidden />
+      </button>
+      <span className={s.counter} aria-live="polite" aria-atomic="true">
+        <span>
+          {pad(current + 1)}
+          {step === 2 && current + 1 < total && <span className={s.second}>–{pad(current + 2)}</span>}
+        </span>
+        <span className={s.slash}>/</span>
+        {pad(total)}
+      </span>
+      <button aria-label={"Next " + label} onClick={() => move(1)}>
+        <ChevronRight aria-hidden />
+      </button>
+    </div>
+  );
+}
+
+function useSwipe(move: (dir: number) => void) {
+  const start = useRef<[number, number] | null>(null);
+  const ignoreUntil = useRef(0);
+  return {
+    onTouchStart(e: TouchEvent) {
+      const t = e.touches[0];
+      start.current =
+        e.touches.length === 1 && (window.visualViewport?.scale ?? 1) <= 1
+          ? [t.clientX, t.clientY]
+          : null;
+    },
+    onTouchCancel() {
+      start.current = null;
+    },
+    onTouchEnd(e: TouchEvent) {
+      const pos = start.current;
+      start.current = null;
+      if (!pos) return;
+      const dx = e.changedTouches[0].clientX - pos[0];
+      const dy = e.changedTouches[0].clientY - pos[1];
+      if (Math.abs(dx) > Math.max(38, Math.abs(dy) * 1.4)) {
+        ignoreUntil.current = performance.now() + 320;
+        move(dx < 0 ? 1 : -1);
+      }
+    },
+    onClickCapture(e: React.MouseEvent) {
+      if (performance.now() < ignoreUntil.current && e.detail) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    },
+  };
+}
+
+function TeaserLabel() {
+  return (
+    <>
+      <span className={s.disc}>
+        <Play size={13} fill="currentColor" strokeWidth={0} aria-hidden />
+      </span>
+      <span>
+        <span className={s.verb}>Watch </span>teaser
+      </span>
+      <span className={s.dash} />
+      <span className={s.duration}>00:58</span>
+    </>
+  );
+}
+
+export function RosesAndLilies({ project, images, metadata, prev, next }: Props) {
+  const [columns, setColumns] = useState(2);
+  const [index, setIndex] = useState(0);
+  const [mode, setMode] = useState<"stills" | "teaser" | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const photos = useRef<HTMLDivElement>(null);
+  const first = index - (index % columns);
+  const [description, credit = ""] = project.description.split("\n\n");
+  const player = new URL("https://player.vimeo.com/video/" + project.vimeoId);
+  player.search = "autoplay=1&dnt=1&title=0&byline=0&portrait=0&transparent=0";
+  if (project.vimeoHash) player.searchParams.set("h", project.vimeoHash);
+
+  useEffect(() => {
+    const media = matchMedia("(min-width: 1000px) and (orientation: landscape), (min-width: 1101px)");
+    const sync = () => setColumns(media.matches ? 2 : 1);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+
+  const move = useCallback(
+    (dir: number) => {
+      setIndex((current) => {
+        const stride = mode === "stills" ? 1 : columns;
+        return (current - (current % stride) + dir * stride + images.length) % images.length;
+      });
+    },
+    [columns, images.length, mode],
+  );
+  const swipe = useSwipe(move);
+  useEffect(() => {
+    function arrows(e: KeyboardEvent) {
+      if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented || mode === "teaser") return;
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (document.querySelector('header[data-open="true"]')) return;
+      e.preventDefault();
+      const refocus = photos.current?.contains(document.activeElement);
+      move(e.key === "ArrowLeft" ? -1 : 1);
+      if (refocus)
+        requestAnimationFrame(() =>
+          photos.current
+            ?.querySelector<HTMLButtonElement>("button:not([hidden])")
+            ?.focus({ preventScroll: true }),
+        );
+    }
+    document.addEventListener("keydown", arrows);
+    return () => document.removeEventListener("keydown", arrows);
+  }, [mode, move]);
+
+  const openTeaser = () => {
+    dialog.current?.showModal();
+    setMode("teaser");
+  };
+
+  return (
+    <article className={s.page}>
+      <button
+        className={s.poster}
+        aria-label="Watch teaser, 58 seconds"
+        aria-haspopup="dialog"
+        onClick={openTeaser}
+      >
+        <Image src={project.thumbnail} unoptimized alt={project.title} fill />
+        <span className={s.posterAction}>
+          <TeaserLabel />
+        </span>
+      </button>
+      <div className={s.film}>
+        <div className={s.copy}>
+          <p className={s.eyebrow}>{project.subtitle}</p>
+          <h1>{project.title}</h1>
+          <p className={s.synopsis}>{description}</p>
+          <p className={s.credit}>{credit.replace(", ", ",\n")}</p>
+          <button
+            className={s.watch}
+            aria-label="Watch teaser, 58 seconds"
+            aria-haspopup="dialog"
+            onClick={openTeaser}
+          >
+            <TeaserLabel />
+          </button>
+        </div>
+        <section className={s.gallery} aria-label="Film stills" aria-roledescription="carousel">
+          <div className={s.photos} ref={photos} {...swipe}>
+            {images.map((src, i) => (
+              <button
+                className={s.photo}
+                key={src}
+                hidden={i < first || i >= first + columns}
+                aria-label={"Enlarge still " + (i + 1) + " of " + images.length}
+                aria-haspopup="dialog"
+                onClick={() => {
+                  setIndex(i);
+                  dialog.current?.showModal();
+                  setMode("stills");
+                }}
+              >
+                <Still src={src} metadata={metadata} index={i} />
+              </button>
+            ))}
+          </div>
+          <div className={s.controls}>
+            <h2>Film stills</h2>
+            <Pager current={first} total={images.length} step={columns} move={move} />
+          </div>
+        </section>
+      </div>
+      <nav className={s.projects} aria-label="Project navigation">
+        {prev ? (
+          <Link href={"/work/" + prev.slug} aria-label={"Previous project, " + prev.title}>
+            <ChevronLeft aria-hidden />
+            <span>{prev.title}</span>
+          </Link>
+        ) : (
+          <span />
+        )}
+        <Suspense
+          fallback={
+            <Link className={s.all} href={"/work#card-" + project.slug} aria-label="All work">
+              <LayoutGrid size={14} fill="currentColor" strokeWidth={0} aria-hidden />
+              <span>All work</span>
+            </Link>
+          }
+        >
+          <ProjectReturn slug={project.slug} gridClass={s.all} />
+        </Suspense>
+        {next ? (
+          <Link href={"/work/" + next.slug} aria-label={"Next project, " + next.title}>
+            <span>{next.title}</span>
+            <ChevronRight aria-hidden />
+          </Link>
+        ) : (
+          <span />
+        )}
+      </nav>
+      <dialog
+        ref={dialog}
+        className={s.viewer}
+        data-mode={mode}
+        aria-label={mode === "teaser" ? project.title + " teaser" : "Film stills"}
+        onClose={() => {
+          if (mode === "stills")
+            photos.current?.querySelectorAll("button")[index]?.focus({ preventScroll: true });
+          setMode(null);
+        }}
+      >
+        <div className={s.stage}>
+          <button
+            className={s.close}
+            aria-label={mode === "teaser" ? "Close teaser" : "Close viewer"}
+            onClick={() => dialog.current?.close()}
+          >
+            <X aria-hidden />
+          </button>
+          {mode === "stills" && (
+            <>
+              <div className={s.frame} {...swipe}>
+                <Still key={index} src={images[index]} index={index} metadata={metadata} large />
+              </div>
+              <Pager current={index} total={images.length} step={1} move={move} />
+            </>
+          )}
+          {mode === "teaser" && (
+            <>
+              <iframe
+                className={s.screen}
+                src={player.href}
+                title={project.title + " — Teaser"}
+                allow="autoplay; fullscreen; picture-in-picture"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+              <a
+                className={s.vimeo}
+                href={"https://vimeo.com/" + project.vimeoId}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Watch on Vimeo
+              </a>
+            </>
+          )}
+        </div>
+      </dialog>
+    </article>
+  );
+}

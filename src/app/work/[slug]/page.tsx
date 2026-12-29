@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { RosesAndLilies } from "./RosesAndLilies";
 import ProjectReturn from "@/components/ProjectReturn";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -58,14 +59,31 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
   const { prev, next } = getAdjacentProjects(slug);
 
   const structuredData = [buildVideoJsonLd(project), buildBreadcrumbJsonLd(project)];
+  const schema = (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+    />
+  );
+
+  if (slug === "roses-and-lilies" && project.stills?.length && project.stillsMetadata) {
+    return (
+      <>
+        {schema}
+        <RosesAndLilies
+          project={project}
+          images={project.stills}
+          metadata={project.stillsMetadata}
+          prev={prev && { slug: prev.slug, title: prev.title }}
+          next={next && { slug: next.slug, title: next.title }}
+        />
+      </>
+    );
+  }
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-
+      {schema}
       <article className="section-padding pt-[calc(var(--header-offset)+12px)] md:pt-[calc(var(--header-offset)+22px)]">
         <div className="max-content">
           <div className="mb-3 min-h-11">
