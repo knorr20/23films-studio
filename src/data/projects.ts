@@ -79,13 +79,29 @@ export const projects: Project[] = [
     vimeoId: "1202006049",
     thumbnail: "/work/lamborghini-aventador/vimeo-poster.jpg",
     featured: true,
+    gallery: { eyebrow: "RR Auto-Group", kind: "film", ratio: 16 / 9, layout: "spreads" },
     description:
-      "COMMERCIAL FOR RR AUTO-GROUP. DRAMATIC LIGHT, OPEN ROAD, AND PRESENCE IN MOTION. FULL PRODUCTION BY 23 FILMS, FROM CONCEPT TO POST.",
+      "From above, the Aventador is a white speck on a winding road. At wheel height, it fills the frame.\n\nA commercial by 23\u00a0Films, from concept to final cut.",
     stills: [
-      "/work/lamborghini-aventador/still01.png",
-      "/work/lamborghini-aventador/still02.png",
-      "/work/lamborghini-aventador/still03.png",
+      "/work/lamborghini-aventador/gallery/still01.webp",
+      "/work/lamborghini-aventador/gallery/still02.webp",
+      "/work/lamborghini-aventador/gallery/still03.webp",
+      "/work/lamborghini-aventador/gallery/still04.webp",
+      "/work/lamborghini-aventador/gallery/still05.webp",
     ],
+    stillsMetadata: {
+      width: 1891,
+      height: 2363,
+      avifWidths: [1080, 1440, 1891],
+      alt: [
+        "A white Aventador on a winding road, the driver at the wheel and the car passing beneath dark clouds.",
+        "The Aventador seen head-on, a close-up of the rear wing and a high angle on the double yellow line.",
+        "Yellow lines crossing the front wheel, an aerial view of the road and the car parked at a turnout.",
+        "The RR Auto-Group emblem on the door and two low views of the Aventador against the hills.",
+        "A view down the road, the rear of the Aventador with both doors raised and a side view of the car in motion.",
+      ],
+    },
+    stillsLayout: "grid",
     stillsFit: "contain",
   },
   {

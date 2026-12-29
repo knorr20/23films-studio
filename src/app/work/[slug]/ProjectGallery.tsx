@@ -207,6 +207,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
   return (
     <article
       className={s.page}
+      data-project={project.slug}
       data-kind={kind}
       data-layout={gallery.layout}
       style={
