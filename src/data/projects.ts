@@ -40,7 +40,7 @@ export interface Project {
     alt: string[];
     avifWidths?: number[];
   };
-  gallery?: { heading?: string; eyebrow?: string; kind: "teaser" | "video"; ratio: number; layout?: "spreads" };
+  gallery?: { heading?: string; eyebrow?: string; kind: "teaser" | "video" | "film"; ratio: number; layout?: "spreads" };
   stillsFit?: "cover" | "contain";
   stillsLayout?: "stack" | "grid";
   wide?: boolean;
@@ -607,14 +607,38 @@ export const projects: Project[] = [
     vimeoId: "1202299048",
     thumbnail: "/work/who-i-am.webp",
     featured: false,
+    gallery: { eyebrow: "Original, Short Film", kind: "film", ratio: 16 / 9, layout: "spreads" },
     description:
-      "A cinematic character piece built around mood, performance, and intimate framing. FULL PRODUCTION BY 23 FILMS, FROM CONCEPT TO POST.",
+      "A woman runs along an empty desert highway and works a heavy bag in a dimly lit gym. In the pauses, the camera holds on her face.\n\nAn original short by 23\u00a0Films, from concept to final cut.",
     stills: [
-      "/work/who-i-am/still01.webp",
-      "/work/who-i-am/still02.webp",
-      "/work/who-i-am/still03.webp",
-      "/work/who-i-am/still04.webp",
+      "/work/who-i-am/gallery/still01.webp",
+      "/work/who-i-am/gallery/still02.webp",
+      "/work/who-i-am/gallery/still03.webp",
+      "/work/who-i-am/gallery/still04.webp",
+      "/work/who-i-am/gallery/still05.webp",
+      "/work/who-i-am/gallery/still06.webp",
+      "/work/who-i-am/gallery/still07.webp",
+      "/work/who-i-am/gallery/still08.webp",
+      "/work/who-i-am/gallery/still09.webp",
     ],
+    stillsMetadata: {
+      width: 1891,
+      widthByIndex: { 8: 1890 },
+      height: 2363,
+      avifWidths: [1080, 1440, 1891],
+      alt: [
+        "A woman wrapped in a knit blanket, framed in a doorway and silhouetted against a warm light.",
+        "A hand grips the blanket, cigarette smoke catches the light and a woman leans into an embrace.",
+        "A woman runs along an empty desert highway surrounded by low mountains.",
+        "Red light fills a bathroom as a woman studies her reflection and leans over a sink.",
+        "A woman leans out of a car window as streetlights blur behind her.",
+        "A woman rests her head against the car window, with headlights on the road behind her.",
+        "A woman trains in a dark boxing ring beneath a row of bright lights.",
+        "A woman bends over a bathtub, floats with her face above the water and touches her hair in blue light.",
+        "A woman in white boxing gloves strikes a heavy bag in a gym lined with old posters.",
+      ],
+    },
+    stillsLayout: "grid",
     stillsFit: "contain",
   },
   {
