@@ -390,35 +390,61 @@ body:has(.film-gallery__viewer[open]) {
     --nav: 80px;
     max-width: 444px;
   }
+  /* Place the entire still and pager above the description. Reserve space
+     for the fixed header and expanded browser controls on first paint. */
   .film-gallery__film {
-    display: block;
-    padding: clamp(24px, 3.6svh, 38px) 0 32px;
+    --top-space: clamp(3px, 5svh - 30px, 18px);
+    --title-gap: clamp(4px, 4svh - 21px, 13px);
+    --title-size: clamp(1.75rem, min(9.6vw, 5.13svh), 2.85rem);
+    --title-lines: 1;
+    --image-gap: clamp(14px, 4svh - 12px, 24px);
+    --meta-height: 44px;
+    --pager-height: clamp(48px, 7.35svh, 64px);
+    --bottom-space: max(12px, env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+    padding: var(--top-space) 0 34px;
+  }
+  .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__film {
+    --title-lines: 2;
   }
   .film-gallery__copy {
-    padding-bottom: 0;
-    position: relative;
+    display: contents;
   }
   .film-gallery__eyebrow,
   .film-gallery__gallery h2 {
     font-size: 0.75rem;
   }
+  .film-gallery__eyebrow {
+    grid-area: 1 / 1;
+    letter-spacing: 0.12em;
+    text-wrap: balance;
+  }
   .film-gallery__copy h1 {
-    font-size: clamp(1.78rem, 8.75vw, 2.55rem);
-    margin: 1.25rem 0 1rem;
+    grid-area: 2 / 1 / 3 / -1;
+    font-size: var(--title-size);
+    line-height: 1.04;
+    margin: var(--title-gap) 0 var(--image-gap);
   }
   .film-gallery__synopsis,
   .film-gallery__credit {
+    grid-column: 1 / -1;
     font-size: 1rem;
-    line-height: 1.45;
-    max-width: none;
+    line-height: 1.52;
+    max-width: 40ch;
+  }
+  .film-gallery__synopsis {
+    grid-row: 4;
+    padding-top: clamp(24px, 3.9svh, 38px);
   }
   .film-gallery__credit {
-    margin-top: 0.72rem;
+    grid-row: 5;
+    margin-top: 0.85em;
   }
   .film-gallery__watch {
-    position: absolute;
-    right: 0;
-    top: -13px;
+    grid-area: 1 / 2;
+    min-height: var(--meta-height);
     margin: 0;
     gap: 8px;
     font-size: 0.75rem;
@@ -440,14 +466,22 @@ body:has(.film-gallery__viewer[open]) {
     letter-spacing: 0.03em;
   }
   .film-gallery__gallery {
-    display: flex;
-    flex-direction: column-reverse;
-    margin-top: 1.22rem;
-    border-top: 1px solid var(--rule);
+    grid-area: 3 / 1 / 4 / -1;
+    --still-space: calc(
+      100svh - var(--head) - var(--top-space) - var(--meta-height) -
+      var(--title-gap) - var(--title-size) * 1.04 * var(--title-lines) -
+      var(--image-gap) - var(--pager-height) - var(--bottom-space)
+    );
+  }
+  .film-gallery__photos {
+    width: min(100%, max(185px, var(--still-space)) * var(--still-ratio));
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
   }
   .film-gallery__controls {
     margin: 0;
-    height: 52px;
+    height: var(--pager-height);
+    border-bottom: 1px solid var(--rule);
   }
   .film-gallery__paging {
     gap: 0;
@@ -467,6 +501,32 @@ body:has(.film-gallery__viewer[open]) {
   }
   .film-gallery__stage {
     padding-inline: 0;
+  }
+}
+@media (max-width: 719px) and (max-height: 640px) {
+  .film-gallery__film {
+    --top-space: 0px;
+    --title-gap: 3px;
+    --title-size: min(9vw, 4.85svh);
+    --image-gap: 12px;
+    --pager-height: 46px;
+  }
+}
+@media (max-width: 719px) and (max-height: 580px) {
+  .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__film {
+    --title-lines: 1;
+    --title-size: clamp(1.125rem, 5.85vw, 1.65rem);
+  }
+  .film-gallery__copy h1 {
+    letter-spacing: 0.018em;
+  }
+}
+@media (max-width: 719px) and (orientation: landscape) {
+  .film-gallery__film {
+    --title-size: 1.4rem;
+  }
+  .film-gallery__photos {
+    width: min(100%, 72svh * var(--still-ratio));
   }
 }
 @media (max-width: 370px) {
@@ -632,64 +692,6 @@ body:has(.film-gallery__viewer[open]) {
   .film-gallery__page[data-layout="spreads"] .film-gallery__credit {
     grid-column: 2;
     margin-top: 0.85rem;
-  }
-}
-@media (max-width: 719px) {
-  .film-gallery__page[data-layout="spreads"] .film-gallery__copy {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    row-gap: 0.85rem;
-  }
-  .film-gallery__page[data-layout="spreads"] .film-gallery__eyebrow,
-  .film-gallery__page[data-layout="spreads"] .film-gallery__credit,
-  .film-gallery__page[data-layout="spreads"] .film-gallery__synopsis {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-  .film-gallery__page[data-layout="spreads"] .film-gallery__watch {
-    position: static;
-    grid-area: 2 / 2;
-  }
-  .film-gallery__page[data-layout="spreads"] h1 {
-    margin: 0;
-  }
-}
-
-@media (max-width: 719px) {
-  .film-gallery__page[data-layout="spreads"][data-kind="teaser"] .film-gallery__copy {
-    column-gap: 1rem;
-  }
-  .film-gallery__page[data-layout="spreads"][data-kind="teaser"] h1 {
-    font-size: clamp(1.55rem, 12vw - 1.2rem, 2.55rem);
-  }
-}
-@media (max-width: 360px) {
-  .film-gallery__page[data-layout="spreads"][data-kind="teaser"] h1 {
-    font-size: max(1.55rem, 8vw);
-  }
-}
-
-/* Put the film button beside the client, leaving the two-line title full width. */
-@media (max-width: 719px) {
-  .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__copy {
-    column-gap: 0.75rem;
-    row-gap: 0.8rem;
-  }
-  .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__eyebrow {
-    grid-area: 1 / 1;
-    letter-spacing: 0.12em;
-  }
-  .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__watch {
-    grid-area: 1 / 2;
-  }
-  .film-gallery__page[data-project="lamborghini-aventador"] h1 {
-    grid-column: 1 / -1;
-    font-size: clamp(1.75rem, 9.6vw, 2.85rem);
-    line-height: 1.04;
-  }
-  .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__film {
-    padding-top: clamp(12px, 2svh, 22px);
   }
 }
 @media (min-width: 720px) and (max-width: 999px),
