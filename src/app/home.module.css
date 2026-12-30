@@ -390,9 +390,24 @@ body:has(.mast[data-open="true"]) {
 }
 .gallery {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   --column-gap: 6px;
   gap: clamp(35px, 3vw, 60px) var(--column-gap);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 1021px) {
+  /* Half-column tracks keep an incomplete final row centered at the same card size. */
+  .gallery {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .gallery > .project {
+    grid-column: span 2;
+  }
+  .gallery > .project:nth-child(3n + 1):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+  .gallery > .project:nth-child(3n + 1):last-child {
+    grid-column: 3 / span 2;
+  }
 }
 .crop {
   overflow: hidden;
@@ -516,9 +531,6 @@ body:has(.mast[data-open="true"]) {
   .footerGrid {
     grid-template-columns: 1fr 1fr;
     gap: 42px;
-  }
-  .gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (min-width: 681px) and (max-width: 1020px) {

@@ -12,7 +12,7 @@ import s from "./home.module.css";
 export const metadata: Metadata = createPageMetadata(pageSeo.home);
 
 function SelectedWork() {
-  const selected = getProjectsByCategory("all").slice(0, 9);
+  const projects = getProjectsByCategory("all");
 
   return (
     <section id="work" tabIndex={-1} className={s.work} aria-labelledby="workTitle">
@@ -20,13 +20,13 @@ function SelectedWork() {
         Selected Work
       </h2>
       <div className={s.gallery}>
-        {selected.map((project, index) => (
+        {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index} from="selected" />
         ))}
       </div>
       <div className={s.allLink}>
         <Link className={s.under} href="/work">
-          View all work
+          Work by category
         </Link>
         <Link className={s.under} href="/services">Explore our services</Link>
       </div>
