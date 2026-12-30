@@ -1,5 +1,6 @@
+import { getProjectBySlug } from "@/lib/projects";
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ProjectCover } from "@/components/ProjectCover";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { trustedClients } from "@/data/site";
@@ -20,17 +21,17 @@ const selected = [
   ],
   [
     "lamborghini-aventador",
-    "aventador",
+    null,
     "Lamborghini Aventador",
     "Automotive",
     "White Lamborghini on the open road under a stormy sky",
   ],
   [
     "morten-artbat-hollow",
-    "hollow",
+    null,
     "MORTEN & ARTBAT — Hollow",
     "Music video",
-    "A couple in a shopping cart in a bookshop",
+    "A couple embracing under a pink and blue sky",
   ],
   [
     "sam-asghari-forge",
@@ -65,8 +66,9 @@ function SelectedWork() {
         {selected.map(([slug, image, title, type, alt], index) => (
           <Link className={s.project} href={`/work/${slug}?from=selected`} id={`selected-${slug}`} key={slug} prefetch={false}>
             <div className={s.crop}>
-              <Image
-                src={`/home/${image}.webp`}
+              <ProjectCover
+                src={image ? `/home/${image}.webp` : getProjectBySlug(slug)!.thumbnail}
+                sizes="(max-width: 680px) 90vw, (max-width: 1100px) 45vw, (min-width: 1790px) 540px, 31vw"
                 alt={alt}
                 fill
                 unoptimized

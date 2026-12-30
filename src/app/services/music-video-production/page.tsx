@@ -15,7 +15,7 @@ const featured = {
   slug: "morten-artbat-hollow",
   title: "Hollow",
   credit: "MORTEN & ARTBAT feat. Bonn",
-  alt: "A woman rides in a shopping cart between library shelves in Hollow.",
+  alt: "A couple embracing beneath a pink and blue sky in Hollow.",
 };
 
 const selected = [
@@ -23,13 +23,13 @@ const selected = [
     slug: "artbat-braev-humans",
     title: "Humans",
     credit: "ARTBAT feat. Braev",
-    alt: "A woman in a red beanie shields her eyes from the sun in Humans.",
+    alt: "HUMANS over a busy New York intersection.",
   },
   {
     slug: "morten-artbat-culture",
     title: "Culture",
     credit: "MORTEN & ARTBAT",
-    alt: "A hand reaches for the cassette deck of a silver boombox in Culture.",
+    alt: "A dancer beside a boombox under the word DANCE in Culture.",
   },
 ];
 

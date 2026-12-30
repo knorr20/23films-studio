@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProjectCover } from "@/components/ProjectCover";
 import Link from "next/link";
 import { getVimeoPublication } from "@/data/vimeo-metadata";
 import { getProjectBySlug } from "@/lib/projects";
@@ -37,7 +37,7 @@ export function ServiceFilm({
         vimeoHash={project.vimeoHash}
         duration={time}
       >
-        <Image
+        <ProjectCover
           src={project.thumbnail}
           alt={film.alt}
           fill

@@ -24,7 +24,7 @@ const selected = [
     slug: "lamborghini-aventador",
     title: "Lamborghini Aventador",
     credit: "RR Auto-Group",
-    alt: "A white Lamborghini Aventador parked beneath a stormy sky.",
+    alt: "A white Lamborghini Aventador on a winding road under storm clouds.",
     copy: "We framed the Aventador low against the sky. From high above the winding road, the same car nearly disappears into the hills.",
   },
   {

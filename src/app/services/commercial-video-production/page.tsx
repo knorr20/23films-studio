@@ -87,7 +87,7 @@ export default function CommercialVideoProductionPage() {
             <div className="grid gap-x-6 gap-y-10 md:grid-cols-2 lg:gap-x-9">
               <ServiceFilm from="commercial" stackedCaption film={{
                 slug: "lamborghini-aventador", title: "Lamborghini Aventador", credit: "RR Auto-Group",
-                alt: "White Lamborghini Aventador on a coastal road beneath a dark sky"
+                alt: "A white Lamborghini Aventador on a winding road under storm clouds."
               }} />
               <ServiceFilm from="commercial" stackedCaption film={{
                 slug: "sam-asghari-forge", title: "Forge", credit: "Sam Asghari",

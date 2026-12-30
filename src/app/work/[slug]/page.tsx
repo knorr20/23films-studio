@@ -1,3 +1,4 @@
+import { PosterPlayer } from "@/components/PosterPlayer";
 import { Suspense } from "react";
 import { GalleryStyles } from "./GalleryStyles";
 import { ProjectGallery } from "./ProjectGallery";
@@ -98,11 +99,21 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
               <ProjectReturn slug={project.slug} />
             </Suspense>
           </div>
-          <VimeoPlayer
-            vimeoId={project.vimeoId}
-            vimeoHash={project.vimeoHash}
-            title={project.title}
-          />
+          {project.thumbnail.startsWith("/work/covers/") ? (
+            <PosterPlayer
+              key={project.slug}
+              poster={project.thumbnail}
+              vimeoId={project.vimeoId}
+              vimeoHash={project.vimeoHash}
+              title={project.title}
+            />
+          ) : (
+            <VimeoPlayer
+              vimeoId={project.vimeoId}
+              vimeoHash={project.vimeoHash}
+              title={project.title}
+            />
+          )}
 
           <div className="mt-12 max-w-3xl">
             <p className="text-caption mb-4">

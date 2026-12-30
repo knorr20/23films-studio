@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ProjectCover } from "@/components/ProjectCover";
 import Link from "next/link";
 import { PROJECT_CATEGORY_LABELS, type Project } from "@/data/projects";
 import { formatProjectMeta } from "@/lib/projects";
@@ -36,7 +36,7 @@ export function ProjectCard({ project, from, index }: {
     <article id={`card-${project.slug}`}>
       <Link href={`/work/${project.slug}?from=${origin}`} prefetch={false} className={s.project}>
         <div className={s.cover}>
-          <Image
+          <ProjectCover
             src={project.thumbnail}
             alt=""
             fill

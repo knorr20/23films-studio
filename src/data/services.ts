@@ -24,7 +24,7 @@ export const services: Service[] = [
       "We work with agencies and brand teams to turn a brief into a commercial. We can plan one shoot for the main film, vertical ads and campaign photography.",
     projectSlug: "lamborghini-aventador",
     imageAlt:
-      "White Lamborghini Aventador parked on a coastal road beneath a dark, cloudy sky",
+      "A white Lamborghini Aventador on a winding road under storm clouds.",
     detailHref: "/services/commercial-video-production",
     detailLabel: "Explore commercial production",
   },
@@ -38,7 +38,7 @@ export const services: Service[] = [
     detailLabel: "Explore music video production",
     projectCaption: "Hollow — MORTEN & ARTBAT feat. Bonn",
     imageAlt:
-      "A man pushing a shopping cart through a library while a woman reclines inside it and reaches upward",
+      "A couple embracing beneath a pink and blue sky in Hollow.",
   },
   {
     id: "fashion-sports",

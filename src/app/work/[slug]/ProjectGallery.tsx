@@ -1,5 +1,6 @@
 "use client";
 
+import { ProjectCover } from "@/components/ProjectCover";
 import { Suspense, useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -218,7 +219,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
     >
       {!spreads && (
         <button className="film-gallery__poster" aria-label={watchLabel} aria-haspopup="dialog" onClick={openPlayer}>
-          <Image src={project.thumbnail} unoptimized alt={project.title} fill />
+          <ProjectCover src={project.thumbnail} sizes="92vw" unoptimized alt={project.title} fill />
           <span className="film-gallery__poster-action">
             <WatchLabel kind={kind} duration={duration} />
           </span>

@@ -24,19 +24,19 @@ const shorts = [
     slug: "who-i-am",
     title: "Who Am I?",
     credit: "Character study",
-    alt: "A woman rests her head on her hand behind a car window at night.",
+    alt: "A woman holds her head in her hands in a blue-lit bathroom.",
   },
   {
     slug: "soda-please",
     title: "Soda Please",
     credit: "Short film teaser",
-    alt: "A woman sits on a couch as a man stands behind her holding a gun.",
+    alt: "TUESDAY across a kitchen scene in Soda Please.",
   },
   {
     slug: "soda-please-ii-teaser",
     title: "Soda Please II",
     credit: "Short film teaser",
-    alt: "A woman writes at a desk lit by a single lamp.",
+    alt: "The Soda Please title in white and red on black.",
   },
 ];
 
