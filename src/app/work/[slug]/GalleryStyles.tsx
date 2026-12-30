@@ -406,6 +406,7 @@ body:has(.film-gallery__viewer[open]) {
     column-gap: 0.75rem;
     padding: var(--top-space) 0 34px;
   }
+  .film-gallery__page[data-project="sandy-aouad-beauty-of-poverty"] .film-gallery__film,
   .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__film {
     --title-lines: 2;
   }
@@ -513,6 +514,7 @@ body:has(.film-gallery__viewer[open]) {
   }
 }
 @media (max-width: 719px) and (max-height: 580px) {
+  .film-gallery__page[data-project="sandy-aouad-beauty-of-poverty"] .film-gallery__film,
   .film-gallery__page[data-project="lamborghini-aventador"] .film-gallery__film {
     --title-lines: 1;
     --title-size: clamp(1.125rem, 5.85vw, 1.65rem);

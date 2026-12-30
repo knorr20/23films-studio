@@ -42,5 +42,5 @@ export const pageLastModified: Record<string, string> = {
   "/work/soda-please-ii-teaser": "2026-06-19T15:10:05-07:00",
   "/work/mandi-holding": "2026-06-18T13:17:43-07:00",
   "/work/who-i-am": "2026-12-28",
-  "/work/sandy-aouad-beauty-of-poverty": "2026-06-19T12:47:54-07:00",
+  "/work/sandy-aouad-beauty-of-poverty": "2026-12-29",
 };

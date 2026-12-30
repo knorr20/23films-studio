@@ -43,13 +43,13 @@ const shorts = [
 const feature = getProjectBySlug(featured.slug);
 const scenes = [
   {
-    src: feature?.stills?.[0],
+    src: `/work/${featured.slug}/still01.png`,
     alt: "A woman and a child roll out dough in a sunlit kitchen.",
     title: "The kitchen",
     copy: "We look down over the table as two faces turn toward us. Warm light from the window draws them into the same small space.",
   },
   {
-    src: feature?.stills?.[4],
+    src: `/work/${featured.slug}/still05.png`,
     alt: "A woman on a curved staircase in a blue room, framed by two armchairs.",
     title: "The staircase",
     copy: "Here the camera stays across the room. A thin line of blue light along the railing leads the eye to a lone figure on the stairs.",
