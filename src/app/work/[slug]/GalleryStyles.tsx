@@ -5,7 +5,7 @@ export function GalleryStyles() {
 }
 
 const compactSpreads =
-  '[data-project="lucent-ziaire-williams"], [data-project="sam-asghari-forge"], [data-project="lucent-show-up"]';
+  '[data-project="lucent-ziaire-williams"], [data-project="sam-asghari-forge"], [data-project="lucent-show-up"], [data-project="lucent-frame-by-frame"]';
 
 const galleryCss = `
 .film-gallery__page {
