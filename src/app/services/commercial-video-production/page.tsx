@@ -1,3 +1,4 @@
+import { originalCovers } from "@/data/original-covers";
 import type { Metadata } from "next";
 import { ServiceFilm } from "../ServiceFilm";
 import Link from "next/link";
@@ -91,7 +92,7 @@ export default function CommercialVideoProductionPage() {
               }} />
               <ServiceFilm from="commercial" stackedCaption film={{
                 slug: "sam-asghari-forge", title: "Forge", credit: "Sam Asghari",
-                alt: "Sam Asghari in a boxing stance wearing black gloves"
+                alt: originalCovers.forge.alt
               }} />
             </div>
 

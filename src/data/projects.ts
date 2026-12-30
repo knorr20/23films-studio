@@ -237,7 +237,7 @@ export const projects: Project[] = [
     category: "commercial",
     client: "Sam Asghari",
     vimeoId: "1126304067",
-    thumbnail: "/work/sam-asghari-forge/vimeo-poster.jpg",
+    thumbnail: originalCovers.forge.src,
     featured: false,
     gallery: { eyebrow: "Sam Asghari, Commercial", kind: "film", ratio: 16 / 9, layout: "spreads" },
     description:

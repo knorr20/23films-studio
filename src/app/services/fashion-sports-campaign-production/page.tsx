@@ -1,3 +1,4 @@
+import { originalCovers } from "@/data/original-covers";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,7 +31,7 @@ const campaigns = [
     slug: "sam-asghari-forge",
     title: "Forge",
     credit: "Sam Asghari",
-    alt: "Sam Asghari raises his gloves in the boxing ring in Forge.",
+    alt: originalCovers.forge.alt,
   },
 ];
 
