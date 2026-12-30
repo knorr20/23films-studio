@@ -1,5 +1,11 @@
 // Small, finished covers are served as supplied. The card sets the crop.
 export const originalCovers = {
+  showUp: {
+    src: "/work/lucent-show-up/lucent-vinyl.webp",
+    width: 1536,
+    height: 859,
+    alt: "A vinyl record with a LUCENT Los Angeles label on a turntable.",
+  },
   forge: {
     src: "/work/sam-asghari-forge/forge-valley.webp",
     width: 1536,

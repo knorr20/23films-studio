@@ -479,7 +479,7 @@ export const projects: Project[] = [
     category: "commercial",
     client: "Lucent",
     vimeoId: "1202001083",
-    thumbnail: "/work/lucent-show-up.jpg",
+    thumbnail: originalCovers.showUp.src,
     featured: false,
     gallery: { eyebrow: "LUCENT", kind: "film", ratio: 16 / 9, layout: "spreads" },
     description:

@@ -25,7 +25,7 @@ const campaigns = [
     slug: "lucent-show-up",
     title: "Show Up",
     credit: "LUCENT",
-    alt: "Three models in sunglasses face the camera in Show Up for LUCENT.",
+    alt: originalCovers.showUp.alt,
   },
   {
     slug: "sam-asghari-forge",
