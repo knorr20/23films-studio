@@ -26,7 +26,7 @@ export const pageLastModified: Record<string, string> = {
   "/work/new-video-for-nuvola-capitanio": "2026-06-18T12:52:26-07:00",
   "/work/lucent-out-to-sea": "2026-12-28",
   "/work/ben-pakulski": "2026-06-19T17:59:59-07:00",
-  "/work/sam-asghari-forge": "2026-06-18T17:02:37-07:00",
+  "/work/sam-asghari-forge": "2026-12-29",
   "/work/morten-artbat-hollow": "2026-12-28",
   "/work/artbat-braev-humans": "2026-12-28",
   "/work/morten-artbat-culture": "2026-12-28",
