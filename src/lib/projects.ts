@@ -12,7 +12,7 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
-// Only the Work listing is curated. Keep the complete archive for project URLs and SEO.
+// Home and Work share the curated order. Keep the archive intact for project URLs and SEO.
 const openingOrder = [
   "lucent-ziaire-williams",
   "lamborghini-aventador",

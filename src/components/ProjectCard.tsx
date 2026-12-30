@@ -2,9 +2,10 @@ import { ProjectCover } from "@/components/ProjectCover";
 import Link from "next/link";
 import { PROJECT_CATEGORY_LABELS, type Project } from "@/data/projects";
 import { formatProjectMeta } from "@/lib/projects";
+import home from "@/app/home.module.css";
 import s from "@/app/work/work.module.css";
 
-// Editorial labels are local to Work. Full credits remain on the project pages.
+// Home and Work use the same editorial labels. Full credits remain on the project pages.
 const labels: Record<string, string> = {
   "lucent-ziaire-williams": "LUCENT — Ziaire Williams",
   "lamborghini-aventador": "Lamborghini Aventador",
@@ -31,27 +32,39 @@ export function ProjectCard({ project, from, index }: {
   from: string;
   index: number;
 }) {
-  const origin = from === "work" ? from : "filter-" + from;
-  return (
-    <article id={`card-${project.slug}`}>
-      <Link href={`/work/${project.slug}?from=${origin}`} prefetch={false} className={s.project}>
-        <div className={s.cover}>
-          <ProjectCover
-            src={project.thumbnail}
-            alt=""
-            fill
-            unoptimized={project.preservePoster}
-            style={project.preservePoster ? { objectFit: "contain", backgroundColor: "#000" } : undefined}
-            sizes="(max-width: 680px) 90vw, (min-width: 1790px) 806px, 45vw"
-            loading={index < 2 ? "eager" : "lazy"}
-            fetchPriority={index === 0 ? "high" : "auto"}
-          />
-        </div>
-        <div className={s.caption}>
-          <h2>{cardTitle(project)}</h2>
-          <span>{PROJECT_CATEGORY_LABELS[project.category]}</span>
-        </div>
-      </Link>
-    </article>
+  const selected = from === "selected";
+  const origin = selected || from === "work" ? from : "filter-" + from;
+  const styles = selected ? home : s;
+  const title = cardTitle(project);
+  const category = PROJECT_CATEGORY_LABELS[project.category];
+
+  const card = (
+    <Link
+      id={selected ? `selected-${project.slug}` : undefined}
+      href={`/work/${project.slug}?from=${origin}`}
+      prefetch={false}
+      className={styles.project}
+    >
+      <div className={selected ? home.crop : s.cover}>
+        <ProjectCover
+          src={project.thumbnail}
+          alt=""
+          fill
+          unoptimized={project.preservePoster}
+          style={project.preservePoster ? { objectFit: "contain", backgroundColor: "#000" } : undefined}
+          sizes={selected
+            ? "(max-width: 680px) 90vw, (max-width: 1020px) 46vw, (min-width: 1790px) 540px, 31vw"
+            : "(max-width: 680px) 90vw, (min-width: 1790px) 806px, 45vw"}
+          loading={index < (selected ? 3 : 2) ? "eager" : "lazy"}
+          fetchPriority={index === 0 ? "high" : "auto"}
+        />
+      </div>
+      <div className={styles.caption}>
+        {selected ? <h3>{title}</h3> : <h2>{title}</h2>}
+        {selected ? <p>{category}</p> : <span>{category}</span>}
+      </div>
+    </Link>
   );
+
+  return selected ? card : <article id={`card-${project.slug}`}>{card}</article>;
 }

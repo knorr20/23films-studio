@@ -1,7 +1,6 @@
-import { originalCovers } from "@/data/original-covers";
-import { getProjectBySlug } from "@/lib/projects";
+import { getProjectsByCategory } from "@/lib/projects";
 import type { Metadata } from "next";
-import { ProjectCover } from "@/components/ProjectCover";
+import { ProjectCard } from "@/components/ProjectCard";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
 import { trustedClients } from "@/data/site";
@@ -12,76 +11,17 @@ import s from "./home.module.css";
 
 export const metadata: Metadata = createPageMetadata(pageSeo.home);
 
-const selected = [
-  [
-    "lucent-ziaire-williams",
-    "ziaire",
-    "LUCENT — Ziaire Williams",
-    "Campaign",
-    "Ziaire Williams holding a basketball in a denim jacket for LUCENT",
-  ],
-  [
-    "lamborghini-aventador",
-    null,
-    "Lamborghini Aventador",
-    "Automotive",
-    "White Lamborghini on the open road under a stormy sky",
-  ],
-  [
-    "morten-artbat-hollow",
-    null,
-    "MORTEN & ARTBAT — Hollow",
-    "Music video",
-    "A couple embracing under a pink and blue sky",
-  ],
-  [
-    "sam-asghari-forge",
-    "forge",
-    "Forge — Sam Asghari",
-    "Commercial",
-    "Sam Asghari training in boxing gloves",
-  ],
-  [
-    "estate-in-palma-de-mallorca-spain",
-    "mallorca",
-    "Engel & Völkers — Mallorca",
-    "Real estate",
-    "A hillside villa in Mallorca viewed from above",
-  ],
-  [
-    "sandy-aouad-beauty-of-poverty",
-    null,
-    "Beauty of Poverty",
-    "Feature film",
-    originalCovers.beautyOfPoverty.alt,
-  ],
-] as const;
-
 function SelectedWork() {
+  const selected = getProjectsByCategory("all").slice(0, 9);
+
   return (
     <section id="work" tabIndex={-1} className={s.work} aria-labelledby="workTitle">
       <h2 className="sr-only" id="workTitle">
         Selected Work
       </h2>
       <div className={s.gallery}>
-        {selected.map(([slug, image, title, type, alt], index) => (
-          <Link className={s.project} href={`/work/${slug}?from=selected`} id={`selected-${slug}`} key={slug} prefetch={false}>
-            <div className={s.crop}>
-              <ProjectCover
-                src={image ? `/home/${image}.webp` : getProjectBySlug(slug)!.thumbnail}
-                sizes="(max-width: 680px) 90vw, (max-width: 1100px) 45vw, (min-width: 1790px) 540px, 31vw"
-                alt={alt}
-                fill
-                unoptimized
-                loading={index < 3 ? "eager" : "lazy"}
-                fetchPriority={index === 0 ? "high" : "auto"}
-              />
-            </div>
-            <div className={s.caption}>
-              <h3>{title}</h3>
-              <p>{type}</p>
-            </div>
-          </Link>
+        {selected.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} index={index} from="selected" />
         ))}
       </div>
       <div className={s.allLink}>

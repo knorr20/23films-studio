@@ -390,23 +390,20 @@ body:has(.mast[data-open="true"]) {
 }
 .gallery {
   display: grid;
-  gap: clamp(35px, 3vw, 60px) 12px;
+  --column-gap: 6px;
+  gap: clamp(35px, 3vw, 60px) var(--column-gap);
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 6px;
 }
 .crop {
   overflow: hidden;
   background: #181818;
-  aspect-ratio: 1.74;
+  aspect-ratio: 16 / 9;
 }
 .crop img {
   transition:
     transform 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     filter 0.5s;
   object-position: 50% 50%;
-}
-.project:first-child img {
-  object-position: 60% 50%;
 }
 .caption {
   padding: 16px 0 0;
@@ -492,9 +489,6 @@ body:has(.mast[data-open="true"]) {
   letter-spacing: 0.125em;
   font-size: 0.75rem;
 }
-.project:nth-child(2) img {
-  object-position: 65% 50%;
-}
 .site .modal {
   padding: 0;
   width: fit-content;
@@ -526,8 +520,12 @@ body:has(.mast[data-open="true"]) {
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .crop {
-    aspect-ratio: 1.78;
+}
+@media (min-width: 681px) and (max-width: 1020px) {
+  .gallery > .project:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - var(--column-gap)) / 2);
   }
 }
 @media (max-width: 900px) {
@@ -611,7 +609,7 @@ body:has(.mast[data-open="true"]) {
     padding-bottom: 64px;
   }
   .gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 34px;
   }
   .caption {
@@ -619,9 +617,6 @@ body:has(.mast[data-open="true"]) {
   }
   .caption h3 {
     font-size: 1.06rem;
-  }
-  .crop {
-    aspect-ratio: 1.8;
   }
   .clients ul {
     grid-template-columns: 1fr 1fr;
@@ -660,9 +655,6 @@ body:has(.mast[data-open="true"]) {
   }
   .dialogBottom .under {
     font-size: 0.7rem;
-  }
-  .crop {
-    aspect-ratio: 1.63;
   }
   .navBar .under {
     letter-spacing: 0.115em;
