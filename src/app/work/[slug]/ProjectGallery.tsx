@@ -331,7 +331,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
               />
               <a
                 className="film-gallery__vimeo"
-                href={"https://vimeo.com/" + project.vimeoId}
+                href={"https://vimeo.com/" + project.vimeoId + (project.vimeoHash ? "/" + project.vimeoHash : "")}
                 target="_blank"
                 rel="noopener noreferrer"
               >

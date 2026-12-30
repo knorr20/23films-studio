@@ -168,6 +168,12 @@ export const vimeoPublications: Record<string, VimeoPublication> = {
     durationSeconds: 75,
     duration: "PT1M15S",
   },
+  "cheers-brother": {
+    vimeoId: "1129361269",
+    uploadDate: "2025-10-21T19:31:50",
+    durationSeconds: 332,
+    duration: "PT5M32S",
+  },
   "sandy-aouad-beauty-of-poverty": {
     vimeoId: "1126297394",
     uploadDate: "2025-10-10T15:26:58",

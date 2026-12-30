@@ -21,6 +21,7 @@ const openingOrder = [
   "lucent-darkroom",
   "soda-please",
   "lucent-out-to-sea",
+  "cheers-brother",
   "sandy-aouad-beauty-of-poverty",
   "who-i-am",
   "sam-asghari-forge",

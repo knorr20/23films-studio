@@ -156,6 +156,11 @@ export const projectSeoEntries: ProjectSeoEntry[] = [
       "The camera stays close to the performer in Who Am I? Small changes in expression carry this 75-second character study from 23 Films.",
   },
   {
+    path: "/work/cheers-brother",
+    title: "Cheers Brother | Short Film | 23 Films",
+    description: "Watch Cheers Brother, a short film from 23 Films following two motorcyclists through the hills. Explore 33 film stills from the road, the river and the campsite.",
+  },
+  {
     path: "/work/sandy-aouad-beauty-of-poverty",
     title: "Beauty of Poverty | Feature Film | 23 Films",
     description:
