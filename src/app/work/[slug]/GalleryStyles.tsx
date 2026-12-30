@@ -713,66 +713,83 @@ body:has(.film-gallery__viewer[open]) {
   }
 }
 
-/* Keep widescreen frames visible when a tablet or phone is turned sideways. */
+/* Keep the Ziaire spreads and widescreen frames visible when a tablet or phone is turned sideways. */
 @media (min-width: 720px) and (max-width: 999px) and (orientation: landscape) {
-  .film-gallery__page[data-layout="landscape"] .film-gallery__film {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__film {
     grid-template-columns: 38% minmax(0, 1fr);
     padding-block: 32px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__copy {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__copy {
     display: block;
     padding-bottom: 44px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__watch {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__watch {
     margin-top: 20px;
   }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  .film-gallery__page[data-layout="landscape"] {
+  .film-gallery__page[data-project="lucent-ziaire-williams"] .film-gallery__gallery {
+    --visible-stills: 2;
+    --spread-gap: 10px;
+    min-width: min(100%, 302px);
+  }
+  .film-gallery__page[data-project="lucent-ziaire-williams"] .film-gallery__photos {
+    width: min(100%, (100svh - var(--head) - 68px) * var(--still-ratio) * var(--visible-stills) + var(--spread-gap));
+    margin-inline: auto;
+  }
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) {
     max-width: none;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__film {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__film {
     grid-template-columns: 36% minmax(0, 1fr);
     grid-template-rows: auto auto auto 1fr auto auto;
     gap: 0 4%;
     padding-block: 10px 32px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__copy {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__copy {
     display: contents;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__eyebrow {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__eyebrow {
     grid-area: 1 / 1;
     align-self: end;
     margin-top: 12px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__copy h1 {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__copy h1 {
     grid-area: 2 / 1;
     font-size: clamp(20px, 4vw, 38px);
     margin-block: 8px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__watch {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__watch {
     display: flex;
     grid-area: 3 / 1;
     margin: 0;
     gap: 8px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__gallery {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__gallery {
     grid-area: 1 / 2 / 5;
     align-self: start;
-    width: min(100%, (100svh - var(--head) - 68px) * var(--still-ratio));
+    width: min(100%, (100svh - var(--head) - 68px) * var(--still-ratio) * var(--visible-stills, 1) + var(--spread-gap, 0px));
     justify-self: end;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__controls {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__controls {
     height: 44px;
     margin-top: 4px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__synopsis {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__synopsis {
     grid-area: 5 / 1 / 6 / -1;
     max-width: 58ch;
     padding-top: 22px;
   }
-  .film-gallery__page[data-layout="landscape"] .film-gallery__credit {
+  .film-gallery__page:is([data-layout="landscape"], [data-project="lucent-ziaire-williams"]) .film-gallery__credit {
     grid-area: 6 / 1 / 7 / -1;
   }
 }
+@media (max-width: 719px) and (orientation: landscape) and (max-height: 520px) {
+  .film-gallery__page[data-project="lucent-ziaire-williams"] .film-gallery__gallery {
+    --visible-stills: 1;
+    --spread-gap: 0px;
+    min-width: min(100%, 264px);
+  }
+}
+
 `;
