@@ -1,3 +1,5 @@
+import { originalCovers } from "./original-covers";
+
 export type ProjectCategory =
   | "showreel"
   | "commercial"
@@ -807,7 +809,7 @@ export const projects: Project[] = [
     category: "narrative",
     client: "Sandy Aouad",
     vimeoId: "1126297394",
-    thumbnail: "/work/sandy-aouad-beauty-of-poverty/vimeo-poster.jpg",
+    thumbnail: originalCovers.beautyOfPoverty.src,
     featured: false,
     gallery: { kind: "teaser", ratio: 16 / 9, layout: "spreads" },
     description:

@@ -1,3 +1,4 @@
+import { originalCovers } from "@/data/original-covers";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,7 +17,7 @@ const featured = {
   slug: "sandy-aouad-beauty-of-poverty",
   title: "Beauty of Poverty",
   credit: "Feature film teaser",
-  alt: "A woman in a red dress floats beneath the surface of the water.",
+  alt: originalCovers.beautyOfPoverty.alt,
 };
 
 const shorts = [

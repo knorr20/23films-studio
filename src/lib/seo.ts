@@ -1,3 +1,4 @@
+import { getOriginalCover } from "@/data/original-covers";
 import type { Metadata } from "next";
 import {
   PROJECT_CATEGORY_LABELS,
@@ -26,6 +27,7 @@ export function createPageMetadata({
   ogImage?: string;
 }): Metadata {
   const url = absoluteUrl(path);
+  const original = getOriginalCover(ogImage);
 
   return {
     title,
@@ -41,9 +43,9 @@ export function createPageMetadata({
       description,
       images: [
         {
-          url: ogImage.startsWith("http") ? ogImage : ogImage,
-          width: 1920,
-          height: 1080,
+          url: ogImage,
+          width: original?.width ?? 1920,
+          height: original?.height ?? 1080,
           alt: title,
         },
       ],

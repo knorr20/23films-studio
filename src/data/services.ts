@@ -1,3 +1,5 @@
+import { originalCovers } from "./original-covers";
+
 export interface Service {
   id: string;
   title: string;
@@ -70,8 +72,7 @@ export const services: Service[] = [
     projectSlug: "sandy-aouad-beauty-of-poverty",
     detailHref: "/services/film-episodic-production",
     detailLabel: "Explore film & episodic production",
-    imageAlt:
-      "A woman in a red dress floating underwater, her hair drifting around her",
+    imageAlt: originalCovers.beautyOfPoverty.alt,
   },
   {
     id: "corporate",

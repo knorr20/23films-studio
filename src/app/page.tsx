@@ -1,3 +1,4 @@
+import { originalCovers } from "@/data/original-covers";
 import { getProjectBySlug } from "@/lib/projects";
 import type { Metadata } from "next";
 import { ProjectCover } from "@/components/ProjectCover";
@@ -49,10 +50,10 @@ const selected = [
   ],
   [
     "sandy-aouad-beauty-of-poverty",
-    "beauty",
+    null,
     "Beauty of Poverty",
     "Feature film",
-    "A woman in a red dress floats in the water",
+    originalCovers.beautyOfPoverty.alt,
   ],
 ] as const;
 

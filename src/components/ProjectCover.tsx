@@ -1,3 +1,4 @@
+import { getOriginalCover } from "@/data/original-covers";
 import Image, { type ImageProps } from "next/image";
 
 type CoverProps = Omit<ImageProps, "src" | "width" | "height"> & { src: string };
@@ -6,7 +7,7 @@ type CoverProps = Omit<ImageProps, "src" | "width" | "height"> & { src: string }
 // Serve them directly to avoid recompressing film grain and title lettering.
 export function ProjectCover({ src, alt, ...props }: CoverProps) {
   if (!src.startsWith("/work/covers/")) {
-    return <Image src={src} alt={alt} {...props} />;
+    return <Image src={src} alt={alt} {...props} unoptimized={!!getOriginalCover(src) || props.unoptimized} />;
   }
   const { priority, sizes, ...rest } = props;
   const base = src.slice(0, -".webp".length);
