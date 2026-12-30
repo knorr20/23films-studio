@@ -22,6 +22,8 @@ type Props = {
 };
 const sizes =
   "(min-width: 1580px) 414px, (min-width: 1101px) 29vw, (min-width: 1000px) and (orientation: landscape) 29vw, (min-width: 720px) 47vw, (min-width: 496px) 444px, 89vw";
+const landscapeSizes =
+  "(min-width: 1580px) 833px, (min-width: 1101px) 53vw, (min-width: 1000px) and (orientation: landscape) 53vw, (min-width: 720px) 92vw, (min-width: 496px) 444px, 89vw";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function Still({
@@ -29,11 +31,13 @@ function Still({
   metadata,
   index,
   large = false,
+  slotSizes = sizes,
 }: {
   src: string;
   metadata: Metadata;
   index: number;
   large?: boolean;
+  slotSizes?: string;
 }) {
   const [fallback, setFallback] = useState(false);
   const nativeWidth = metadata.widthByIndex?.[index] ?? metadata.width;
@@ -43,7 +47,7 @@ function Still({
       {!fallback && widths?.length ? (
         <source
           type="image/avif"
-          sizes={large ? undefined : sizes}
+          sizes={large ? undefined : slotSizes}
           srcSet={(large ? widths.slice(-1) : widths)
             .map((w) => src.replace(/\.webp$/, "-" + w + ".avif") + (large ? "" : " " + w + "w"))
             .join(", ")}
@@ -53,7 +57,7 @@ function Still({
         unoptimized
         src={src}
         width={nativeWidth}
-        height={metadata.height}
+        height={metadata.heightByIndex?.[index] ?? metadata.height}
         alt={metadata.alt[index]}
         loading={large || index === 0 ? "eager" : "lazy"}
         decoding="async"
@@ -148,9 +152,10 @@ function WatchLabel({ kind, duration }: { kind: string; duration: string }) {
 export function ProjectGallery({ gallery, seconds, project, images, metadata, prev, next }: Props) {
   const { kind, ratio } = gallery;
   const spreads = gallery.layout === "spreads";
+  const landscape = gallery.layout === "landscape";
   const duration = pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60);
   const watchLabel = "Watch " + kind + ", " + seconds + " seconds";
-  const [columns, setColumns] = useState(2);
+  const [columns, setColumns] = useState(landscape ? 1 : 2);
   const [index, setIndex] = useState(0);
   const [mode, setMode] = useState<"stills" | "player" | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -162,12 +167,16 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
   if (project.vimeoHash) player.searchParams.set("h", project.vimeoHash);
 
   useEffect(() => {
+    if (landscape) {
+      setColumns(1);
+      return;
+    }
     const media = matchMedia(spreads ? "(min-width: 720px)" : "(min-width: 1000px) and (orientation: landscape), (min-width: 1101px)");
     const sync = () => setColumns(media.matches ? 2 : 1);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
-  }, [spreads]);
+  }, [spreads, landscape]);
 
   const move = useCallback(
     (dir: number) => {
@@ -217,7 +226,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
         } as React.CSSProperties
       }
     >
-      {!spreads && (
+      {!spreads && !landscape && (
         <button className="film-gallery__poster" aria-label={watchLabel} aria-haspopup="dialog" onClick={openPlayer}>
           <ProjectCover src={project.thumbnail} sizes="92vw" unoptimized alt={project.title} fill />
           <span className="film-gallery__poster-action">
@@ -255,7 +264,7 @@ export function ProjectGallery({ gallery, seconds, project, images, metadata, pr
                   setMode("stills");
                 }}
               >
-                <Still src={src} metadata={metadata} index={i} />
+                <Still src={src} metadata={metadata} index={i} slotSizes={landscape ? landscapeSizes : sizes} />
               </button>
             ))}
           </div>

@@ -21,7 +21,7 @@ export const pageLastModified: Record<string, string> = {
   "/contact": "2026-12-21T21:22:13-08:00",
   "/work/showreel-2027": "2026-12-21T18:32:33-08:00",
   "/work/lamborghini-aventador": "2026-12-28",
-  "/work/lucent-ziaire-williams": "2026-12-21T21:59:01-08:00",
+  "/work/lucent-ziaire-williams": "2026-12-29",
   "/work/estate-in-palma-de-mallorca-spain": "2026-06-18T12:40:37-07:00",
   "/work/new-video-for-nuvola-capitanio": "2026-06-18T12:52:26-07:00",
   "/work/lucent-out-to-sea": "2026-12-28",

@@ -39,10 +39,11 @@ export interface Project {
     width: number;
     widthByIndex?: Record<number, number>;
     height: number;
+    heightByIndex?: Record<number, number>;
     alt: string[];
     avifWidths?: number[];
   };
-  gallery?: { heading?: string; eyebrow?: string; kind: "teaser" | "video" | "film"; ratio: number; layout?: "spreads" };
+  gallery?: { heading?: string; eyebrow?: string; kind: "teaser" | "video" | "film"; ratio: number; layout?: "spreads" | "landscape" };
   stillsFit?: "cover" | "contain";
   stillsLayout?: "stack" | "grid";
   wide?: boolean;
@@ -115,18 +116,64 @@ export const projects: Project[] = [
     vimeoHash: "68d37b4eef",
     thumbnail: "/work/lucent-ziaire-williams.webp",
     featured: false,
+    gallery: { eyebrow: "LUCENT", kind: "film", ratio: 16 / 9, layout: "landscape" },
     description:
-      "A campaign film for LUCENT featuring Ziaire Williams. A visual exploration of sport, fashion and individuality. Produced by 23 Films in Los Angeles.",
+      "A campaign film for LUCENT featuring Ziaire Williams. A visual exploration of sport, fashion and individuality.\n\nProduced by 23\u00a0Films in Los Angeles.",
     seoDescription:
       "A campaign film for LUCENT featuring Ziaire Williams. A visual exploration of sport, fashion and individuality. Produced by 23 Films in Los Angeles.",
     stills: [
+      "/work/lucent-ziaire-williams/gallery/still01.webp",
+      "/work/lucent-ziaire-williams/gallery/still02.webp",
+      "/work/lucent-ziaire-williams/gallery/still03.webp",
       "/work/lucent-ziaire-williams/still01.webp",
-      "/work/lucent-ziaire-williams/still02.webp",
+      "/work/lucent-ziaire-williams/gallery/still05.webp",
+      "/work/lucent-ziaire-williams/gallery/still06.webp",
+      "/work/lucent-ziaire-williams/gallery/still07.webp",
+      "/work/lucent-ziaire-williams/gallery/still08.webp",
+      "/work/lucent-ziaire-williams/gallery/still09.webp",
       "/work/lucent-ziaire-williams/still03.webp",
-      "/work/lucent-ziaire-williams/still04.webp",
+      "/work/lucent-ziaire-williams/gallery/still11.webp",
+      "/work/lucent-ziaire-williams/gallery/still12.webp",
+      "/work/lucent-ziaire-williams/gallery/still13.webp",
+      "/work/lucent-ziaire-williams/gallery/still14.webp",
+      "/work/lucent-ziaire-williams/gallery/still15.webp",
+      "/work/lucent-ziaire-williams/gallery/still16.webp",
+      "/work/lucent-ziaire-williams/gallery/still17.webp",
+      "/work/lucent-ziaire-williams/gallery/still18.webp",
+      "/work/lucent-ziaire-williams/gallery/still19.webp",
+      "/work/lucent-ziaire-williams/gallery/still20.webp",
+      "/work/lucent-ziaire-williams/gallery/still21.webp",
     ],
-    stillsFit: "contain",
-    stillsLayout: "grid",
+    stillsMetadata: {
+      width: 3180,
+      height: 1782,
+      widthByIndex: { 3: 1920, 9: 1920 },
+      heightByIndex: { 3: 1080, 9: 1080 },
+      avifWidths: [1080, 1728, 3180],
+      alt: [
+        "Ziaire Williams faces the camera as a basketball floats in front of his LUCENT hoodie.",
+        "In silhouette, Williams spins a basketball on one finger.",
+        "Williams sits with one arm extended, his palm resting on a basketball.",
+        "Seated against a warm ochre backdrop, Williams balances a basketball on his knee.",
+        "A pointed black boot rests on a LUCENT basketball beside a chrome chair.",
+        "A black snake coils around a basketball with its head above the LUCENT logo.",
+        "Williams glances over his shoulder in a dark hooded jacket.",
+        "A white silhouette of Williams in profile against a black background.",
+        "The same profile in black against a white background.",
+        "A portrait of Williams in a black jacket framed by the edges of a film strip.",
+        "Williams holds a black leather boot toward the camera.",
+        "The soles of two boots frame one of Williams’ eyes.",
+        "Pinstripe trousers and burgundy leather boots beside a chrome chair.",
+        "Williams adjusts his collar over a shirt and tie.",
+        "A blue and white negative of Williams looking down at his lapels.",
+        "Williams lifts his chin in profile against a pale background.",
+        "A basketball hangs in the air beside Williams’ silhouette.",
+        "A snake curls around the basketball beneath the toe of a black boot.",
+        "A close view of the LUCENT wordmark on the basketball above the snake’s scales.",
+        "The snake and basketball sit in a pool of light against a gold background.",
+        "The LUCENT wordmark between two rows of film perforations.",
+      ],
+    },
   },
   {
     slug: "estate-in-palma-de-mallorca-spain",
